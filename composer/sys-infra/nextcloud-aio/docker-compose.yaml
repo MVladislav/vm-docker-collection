@@ -86,8 +86,8 @@ services:
   ##############################################################################
   ##############################################################################
   nextcloud-aio-mastercontainer:
-    # https://hub.docker.com/r/nextcloud/all-in-one/tags
-    image: nextcloud/all-in-one:${VERSION_NEXTCLOUD:-20250325_084656}
+    # https://github.com/nextcloud/all-in-one/releases
+    image: ghcr.io/nextcloud-releases/all-in-one:${VERSION_NEXTCLOUD:-20261202_125732}
     <<:
       - *basic
       - *basic-deploy-labels

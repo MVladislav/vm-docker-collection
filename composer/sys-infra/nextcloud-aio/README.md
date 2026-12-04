@@ -72,7 +72,7 @@ RESOURCES_LIMITS_MEMORY=4096M
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_NEXTCLOUD=20250325_084656
+VERSION_NEXTCLOUD=20261202_125732
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
