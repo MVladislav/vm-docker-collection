@@ -76,10 +76,10 @@ services:
   ##############################################################################
   code-server:
     # https://hub.docker.com/r/codercom/code-server
-    image: codercom/code-server:${VERSION:-4.141.0-ubuntu}
+    image: codercom/code-server:${VERSION:-4.146.0-ubuntu}
     <<:
       - *basic
-      - *basic-deploy-labels
+      # - *basic-deploy-labels
     deploy:
       <<:
         - *basic-deploy
@@ -90,11 +90,8 @@ services:
       WORKSPACE: ${WORKSPACE:-/home/coder/projects}
       KEYBOARD_LAYOUT: ${KEYBOARD_LAYOUT:-de}
       CODE_SERVER_IDLE_TIMEOUT_SECONDS: ${IDLE_TIMEOUT_SECONDS:-}
+      FORCE_CONFIG_UPDATE: ${FORCE_CONFIG_UPDATE:-false}
     configs:
-      # settings/keybindings are staged under /etc/code-server/provision and
-      # copied into place by the ENTRYPOINTD script below. Mounting them
-      # directly into ~/.local/share/code-server/User makes the daemon create
-      # the (not yet existing) parent dirs root-owned, and code-server then dies
       - source: settings_config
         target: /etc/code-server/provision/settings.json
         mode: 0440
@@ -105,11 +102,11 @@ services:
         mode: 0440
         uid: "1000"
         gid: "1000"
-      # ENTRYPOINTD is baked as the literal /entrypoint.d, NOT
-      # $HOME/entrypoint.d - the Dockerfile expands it at build time, when
-      # $HOME is not set yet.
-      # `mode` is honoured in swarm only; plain compose uses the host file mode,
-      # so the script has to stay executable on the host (chmod 0755).
+      - source: keyboard_layout_config
+        target: /etc/code-server/provision/keyboardLayout.json
+        mode: 0440
+        uid: "1000"
+        gid: "1000"
       - source: provision_user_data
         target: /entrypoint.d/50-provision-user-data.sh
         mode: 0555
@@ -158,5 +155,7 @@ configs:
     file: $PWD/config/settings.json
   keybindings_config:
     file: $PWD/config/keybindings.json
+  keyboard_layout_config:
+    file: $PWD/config/keyboardLayout.json
   provision_user_data:
     file: $PWD/config/entrypoint.d/50-provision-user-data.sh

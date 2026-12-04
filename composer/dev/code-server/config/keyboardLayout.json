@@ -1,0 +1,1743 @@
+{
+  "layout": {
+    "group": 0,
+    "isUserKeyboardLayout": false,
+    "layout": "de",
+    "model": "pc104",
+    "options": "",
+    "rules": "base",
+    "variant": ""
+  },
+  "rawMapping": {
+    "Again": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "AltLeft": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "AltRight": {
+      "value": "\r",
+      "valueIsDeadKey": false,
+      "withAltGr": "\r",
+      "withAltGrIsDeadKey": false,
+      "withShift": "\r",
+      "withShiftAltGr": "\r",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ArrowDown": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ArrowLeft": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ArrowRight": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ArrowUp": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "AudioVolumeDown": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "AudioVolumeMute": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "AudioVolumeUp": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Backquote": {
+      "value": "̂",
+      "valueIsDeadKey": false,
+      "withAltGr": "′",
+      "withAltGrIsDeadKey": false,
+      "withShift": "°",
+      "withShiftAltGr": "″",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Backslash": {
+      "value": "#",
+      "valueIsDeadKey": false,
+      "withAltGr": "’",
+      "withAltGrIsDeadKey": false,
+      "withShift": "'",
+      "withShiftAltGr": "̆",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Backspace": {
+      "value": "\b",
+      "valueIsDeadKey": false,
+      "withAltGr": "\b",
+      "withAltGrIsDeadKey": false,
+      "withShift": "\b",
+      "withShiftAltGr": "\b",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BracketLeft": {
+      "value": "ü",
+      "valueIsDeadKey": false,
+      "withAltGr": "̈",
+      "withAltGrIsDeadKey": false,
+      "withShift": "Ü",
+      "withShiftAltGr": "̊",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BracketRight": {
+      "value": "+",
+      "valueIsDeadKey": false,
+      "withAltGr": "~",
+      "withAltGrIsDeadKey": false,
+      "withShift": "*",
+      "withShiftAltGr": "¯",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrightnessDown": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrightnessUp": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserBack": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserFavorites": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserForward": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserHome": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserRefresh": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserSearch": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "BrowserStop": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "CapsLock": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Comma": {
+      "value": ",",
+      "valueIsDeadKey": false,
+      "withAltGr": "·",
+      "withAltGrIsDeadKey": false,
+      "withShift": ";",
+      "withShiftAltGr": "×",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ContextMenu": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ControlLeft": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ControlRight": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Convert": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Copy": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Cut": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Delete": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit0": {
+      "value": "0",
+      "valueIsDeadKey": false,
+      "withAltGr": "}",
+      "withAltGrIsDeadKey": false,
+      "withShift": "=",
+      "withShiftAltGr": "°",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit1": {
+      "value": "1",
+      "valueIsDeadKey": false,
+      "withAltGr": "¹",
+      "withAltGrIsDeadKey": false,
+      "withShift": "!",
+      "withShiftAltGr": "¡",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit2": {
+      "value": "2",
+      "valueIsDeadKey": false,
+      "withAltGr": "²",
+      "withAltGrIsDeadKey": false,
+      "withShift": "\"",
+      "withShiftAltGr": "⅛",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit3": {
+      "value": "3",
+      "valueIsDeadKey": false,
+      "withAltGr": "³",
+      "withAltGrIsDeadKey": false,
+      "withShift": "§",
+      "withShiftAltGr": "£",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit4": {
+      "value": "4",
+      "valueIsDeadKey": false,
+      "withAltGr": "¼",
+      "withAltGrIsDeadKey": false,
+      "withShift": "$",
+      "withShiftAltGr": "¤",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit5": {
+      "value": "5",
+      "valueIsDeadKey": false,
+      "withAltGr": "½",
+      "withAltGrIsDeadKey": false,
+      "withShift": "%",
+      "withShiftAltGr": "⅜",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit6": {
+      "value": "6",
+      "valueIsDeadKey": false,
+      "withAltGr": "¬",
+      "withAltGrIsDeadKey": false,
+      "withShift": "&",
+      "withShiftAltGr": "⅝",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit7": {
+      "value": "7",
+      "valueIsDeadKey": false,
+      "withAltGr": "{",
+      "withAltGrIsDeadKey": false,
+      "withShift": "/",
+      "withShiftAltGr": "⅞",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit8": {
+      "value": "8",
+      "valueIsDeadKey": false,
+      "withAltGr": "[",
+      "withAltGrIsDeadKey": false,
+      "withShift": "(",
+      "withShiftAltGr": "™",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Digit9": {
+      "value": "9",
+      "valueIsDeadKey": false,
+      "withAltGr": "]",
+      "withAltGrIsDeadKey": false,
+      "withShift": ")",
+      "withShiftAltGr": "±",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Eject": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "End": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Enter": {
+      "value": "\r",
+      "valueIsDeadKey": false,
+      "withAltGr": "\r",
+      "withAltGrIsDeadKey": false,
+      "withShift": "\r",
+      "withShiftAltGr": "\r",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Equal": {
+      "value": "́",
+      "valueIsDeadKey": false,
+      "withAltGr": "̧",
+      "withAltGrIsDeadKey": false,
+      "withShift": "̀",
+      "withShiftAltGr": "̨",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Escape": {
+      "value": "\u001b",
+      "valueIsDeadKey": false,
+      "withAltGr": "\u001b",
+      "withAltGrIsDeadKey": false,
+      "withShift": "\u001b",
+      "withShiftAltGr": "\u001b",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F1": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F10": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F11": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F12": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F13": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F14": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F15": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F16": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F17": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F18": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F19": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F2": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F20": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F21": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F22": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F23": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F24": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F3": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F4": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F5": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F6": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F7": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F8": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "F9": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Find": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Help": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Home": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Insert": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "IntlBackslash": {
+      "value": "<",
+      "valueIsDeadKey": false,
+      "withAltGr": "|",
+      "withAltGrIsDeadKey": false,
+      "withShift": ">",
+      "withShiftAltGr": "̱",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "IntlRo": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "IntlYen": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KanaMode": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyA": {
+      "value": "a",
+      "valueIsDeadKey": false,
+      "withAltGr": "æ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "A",
+      "withShiftAltGr": "Æ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyB": {
+      "value": "b",
+      "valueIsDeadKey": false,
+      "withAltGr": "“",
+      "withAltGrIsDeadKey": false,
+      "withShift": "B",
+      "withShiftAltGr": "‘",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyC": {
+      "value": "c",
+      "valueIsDeadKey": false,
+      "withAltGr": "¢",
+      "withAltGrIsDeadKey": false,
+      "withShift": "C",
+      "withShiftAltGr": "©",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyD": {
+      "value": "d",
+      "valueIsDeadKey": false,
+      "withAltGr": "ð",
+      "withAltGrIsDeadKey": false,
+      "withShift": "D",
+      "withShiftAltGr": "Ð",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyE": {
+      "value": "e",
+      "valueIsDeadKey": false,
+      "withAltGr": "€",
+      "withAltGrIsDeadKey": false,
+      "withShift": "E",
+      "withShiftAltGr": "€",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyF": {
+      "value": "f",
+      "valueIsDeadKey": false,
+      "withAltGr": "đ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "F",
+      "withShiftAltGr": "ª",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyG": {
+      "value": "g",
+      "valueIsDeadKey": false,
+      "withAltGr": "ŋ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "G",
+      "withShiftAltGr": "Ŋ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyH": {
+      "value": "h",
+      "valueIsDeadKey": false,
+      "withAltGr": "ħ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "H",
+      "withShiftAltGr": "Ħ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyI": {
+      "value": "i",
+      "valueIsDeadKey": false,
+      "withAltGr": "→",
+      "withAltGrIsDeadKey": false,
+      "withShift": "I",
+      "withShiftAltGr": "ı",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyJ": {
+      "value": "j",
+      "valueIsDeadKey": false,
+      "withAltGr": "̣",
+      "withAltGrIsDeadKey": false,
+      "withShift": "J",
+      "withShiftAltGr": "̇",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyK": {
+      "value": "k",
+      "valueIsDeadKey": false,
+      "withAltGr": "ĸ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "K",
+      "withShiftAltGr": "&",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyL": {
+      "value": "l",
+      "valueIsDeadKey": false,
+      "withAltGr": "ł",
+      "withAltGrIsDeadKey": false,
+      "withShift": "L",
+      "withShiftAltGr": "Ł",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyM": {
+      "value": "m",
+      "valueIsDeadKey": false,
+      "withAltGr": "µ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "M",
+      "withShiftAltGr": "º",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyN": {
+      "value": "n",
+      "valueIsDeadKey": false,
+      "withAltGr": "”",
+      "withAltGrIsDeadKey": false,
+      "withShift": "N",
+      "withShiftAltGr": "’",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyO": {
+      "value": "o",
+      "valueIsDeadKey": false,
+      "withAltGr": "ø",
+      "withAltGrIsDeadKey": false,
+      "withShift": "O",
+      "withShiftAltGr": "Ø",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyP": {
+      "value": "p",
+      "valueIsDeadKey": false,
+      "withAltGr": "þ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "P",
+      "withShiftAltGr": "Þ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyQ": {
+      "value": "q",
+      "valueIsDeadKey": false,
+      "withAltGr": "@",
+      "withAltGrIsDeadKey": false,
+      "withShift": "Q",
+      "withShiftAltGr": "Ω",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyR": {
+      "value": "r",
+      "valueIsDeadKey": false,
+      "withAltGr": "¶",
+      "withAltGrIsDeadKey": false,
+      "withShift": "R",
+      "withShiftAltGr": "®",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyS": {
+      "value": "s",
+      "valueIsDeadKey": false,
+      "withAltGr": "ſ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "S",
+      "withShiftAltGr": "ẞ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyT": {
+      "value": "t",
+      "valueIsDeadKey": false,
+      "withAltGr": "ŧ",
+      "withAltGrIsDeadKey": false,
+      "withShift": "T",
+      "withShiftAltGr": "Ŧ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyU": {
+      "value": "u",
+      "valueIsDeadKey": false,
+      "withAltGr": "↓",
+      "withAltGrIsDeadKey": false,
+      "withShift": "U",
+      "withShiftAltGr": "↑",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyV": {
+      "value": "v",
+      "valueIsDeadKey": false,
+      "withAltGr": "„",
+      "withAltGrIsDeadKey": false,
+      "withShift": "V",
+      "withShiftAltGr": "‚",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyW": {
+      "value": "w",
+      "valueIsDeadKey": false,
+      "withAltGr": "ł",
+      "withAltGrIsDeadKey": false,
+      "withShift": "W",
+      "withShiftAltGr": "Ł",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyX": {
+      "value": "x",
+      "valueIsDeadKey": false,
+      "withAltGr": "«",
+      "withAltGrIsDeadKey": false,
+      "withShift": "X",
+      "withShiftAltGr": "‹",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyY": {
+      "value": "z",
+      "valueIsDeadKey": false,
+      "withAltGr": "←",
+      "withAltGrIsDeadKey": false,
+      "withShift": "Z",
+      "withShiftAltGr": "¥",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "KeyZ": {
+      "value": "y",
+      "valueIsDeadKey": false,
+      "withAltGr": "»",
+      "withAltGrIsDeadKey": false,
+      "withShift": "Y",
+      "withShiftAltGr": "›",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Lang1": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Lang2": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Lang3": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Lang4": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Lang5": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "LaunchApp1": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "LaunchApp2": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "LaunchMail": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "LaunchScreenSaver": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MailForward": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MailReply": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaFastForward": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaPlay": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaPlayPause": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaRecord": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaRewind": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaSelect": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaStop": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaTrackNext": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MediaTrackPrevious": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MetaLeft": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "MetaRight": {
+      "value": ".",
+      "valueIsDeadKey": false,
+      "withAltGr": ".",
+      "withAltGrIsDeadKey": false,
+      "withShift": ".",
+      "withShiftAltGr": ".",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Minus": {
+      "value": "ß",
+      "valueIsDeadKey": false,
+      "withAltGr": "\\",
+      "withAltGrIsDeadKey": false,
+      "withShift": "?",
+      "withShiftAltGr": "¿",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NonConvert": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumLock": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad0": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "0",
+      "withShiftAltGr": "0",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad1": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "1",
+      "withShiftAltGr": "1",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad2": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "2",
+      "withShiftAltGr": "2",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad3": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "3",
+      "withShiftAltGr": "3",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad4": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "4",
+      "withShiftAltGr": "4",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad5": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "5",
+      "withShiftAltGr": "5",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad6": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "6",
+      "withShiftAltGr": "6",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad7": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "7",
+      "withShiftAltGr": "7",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad8": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "8",
+      "withShiftAltGr": "8",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Numpad9": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "9",
+      "withShiftAltGr": "9",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadAdd": {
+      "value": "+",
+      "valueIsDeadKey": false,
+      "withAltGr": "+",
+      "withAltGrIsDeadKey": false,
+      "withShift": "+",
+      "withShiftAltGr": "+",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadComma": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadDecimal": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": ",",
+      "withShiftAltGr": ",",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadDivide": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadEnter": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadEqual": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadMultiply": {
+      "value": "*",
+      "valueIsDeadKey": false,
+      "withAltGr": "*",
+      "withAltGrIsDeadKey": false,
+      "withShift": "*",
+      "withShiftAltGr": "*",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadParenLeft": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadParenRight": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "NumpadSubtract": {
+      "value": "-",
+      "valueIsDeadKey": false,
+      "withAltGr": "-",
+      "withAltGrIsDeadKey": false,
+      "withShift": "-",
+      "withShiftAltGr": "-",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Open": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "PageDown": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "PageUp": {
+      "value": "/",
+      "valueIsDeadKey": false,
+      "withAltGr": "/",
+      "withAltGrIsDeadKey": false,
+      "withShift": "/",
+      "withShiftAltGr": "/",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Paste": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Pause": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Period": {
+      "value": ".",
+      "valueIsDeadKey": false,
+      "withAltGr": "…",
+      "withAltGrIsDeadKey": false,
+      "withShift": ":",
+      "withShiftAltGr": "÷",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Power": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "PrintScreen": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Quote": {
+      "value": "ä",
+      "valueIsDeadKey": false,
+      "withAltGr": "̂",
+      "withAltGrIsDeadKey": false,
+      "withShift": "Ä",
+      "withShiftAltGr": "̌",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ScrollLock": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Select": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "SelectTask": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Semicolon": {
+      "value": "ö",
+      "valueIsDeadKey": false,
+      "withAltGr": "̋",
+      "withAltGrIsDeadKey": false,
+      "withShift": "Ö",
+      "withShiftAltGr": "̣",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ShiftLeft": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "ShiftRight": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Slash": {
+      "value": "-",
+      "valueIsDeadKey": false,
+      "withAltGr": "–",
+      "withAltGrIsDeadKey": false,
+      "withShift": "_",
+      "withShiftAltGr": "—",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Sleep": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Space": {
+      "value": " ",
+      "valueIsDeadKey": false,
+      "withAltGr": " ",
+      "withAltGrIsDeadKey": false,
+      "withShift": " ",
+      "withShiftAltGr": " ",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Tab": {
+      "value": "\t",
+      "valueIsDeadKey": false,
+      "withAltGr": "\t",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "Undo": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "WakeUp": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    },
+    "secondaryLayouts": {
+      "value": "",
+      "valueIsDeadKey": false,
+      "withAltGr": "",
+      "withAltGrIsDeadKey": false,
+      "withShift": "",
+      "withShiftAltGr": "",
+      "withShiftAltGrIsDeadKey": false,
+      "withShiftIsDeadKey": false
+    }
+  }
+}

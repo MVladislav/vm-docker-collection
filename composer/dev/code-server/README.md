@@ -54,7 +54,7 @@ RESOURCES_RESERVATIONS_MEMORY=32m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION=4.141.0-ubuntu
+VERSION=4.146.0-ubuntu
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________

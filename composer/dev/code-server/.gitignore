@@ -12,6 +12,7 @@ config/*
 
 !config/settings.json
 !config/keybindings.json
+!config/keyboardLayout.json
 
 !config/entrypoint.d/
 config/entrypoint.d/*
