@@ -4,31 +4,30 @@ x-basic-deploy-labels: &basic-deploy-labels
     - traefik.enable=true
     - traefik.swarm.lbswarm=${LB_SWARM:-true}
     - traefik.swarm.network=proxy
-    # Host(`*`) catches /oauth2/ on every app host, so one proxy serves all of
-    # them. priority beats the plain Host() router of each protected app.
-    - "traefik.http.routers.oauth2-proxy.rule=Host(`*`) && PathPrefix(`/oauth2/`)"
-    - traefik.http.routers.oauth2-proxy.priority=1000
-    - traefik.http.routers.oauth2-proxy.entrypoints=${TRAEFIK_ENTRYPOINT:-https}
-    - traefik.http.routers.oauth2-proxy.tls=true
-    - traefik.http.routers.oauth2-proxy.tls.certresolver=${CERT_RESOLVER:-}
-    # /oauth2/ serves the login pages, so it must be reachable from the internet
-    - traefik.http.routers.oauth2-proxy.middlewares=${MIDDLEWARE_SECURED:-public-secured@file}
-    - traefik.http.routers.oauth2-proxy.service=oauth2-proxy
-    - traefik.http.services.oauth2-proxy.loadbalancer.server.scheme=${PROTOCOL:-http}
-    - traefik.http.services.oauth2-proxy.loadbalancer.server.port=${PORT:-4180}
-    # Apps opt in with MIDDLEWARE_SECURED=oauth2-errors@swarm,oauth2-auth@swarm,...
-    # errors must come first: it turns the 401 from forwardAuth into a 302 to
-    # /oauth2/sign_in (without statusRewrites browsers show a bare "Found.").
-    - traefik.http.middlewares.oauth2-auth.forwardauth.address=http://oauth2-proxy:${PORT:-4180}/oauth2/auth
-    # explicit values silence Traefik's startup warnings; false still lets
-    # Traefik rebuild X-Forwarded-Proto/Host for oauth2-proxy's reverse-proxy mode
-    - traefik.http.middlewares.oauth2-auth.forwardauth.trustforwardheader=false
-    - traefik.http.middlewares.oauth2-auth.forwardauth.maxResponseBodySize=8192
-    - traefik.http.middlewares.oauth2-auth.forwardauth.authResponseHeaders=X-Auth-Request-User,X-Auth-Request-Email,X-Auth-Request-Groups,X-Auth-Request-Preferred-Username
-    - traefik.http.middlewares.oauth2-errors.errors.status=401-403
-    - traefik.http.middlewares.oauth2-errors.errors.service=oauth2-proxy@swarm
-    - "traefik.http.middlewares.oauth2-errors.errors.query=/oauth2/sign_in?rd={url}"
-    - traefik.http.middlewares.oauth2-errors.errors.statusRewrites.401=302
+    # INST scopes every router/service/middleware name, so instances never collide.
+    # One-level subdomains keep /oauth2/ scoped to this instance's app hosts.
+    - "traefik.http.routers.oauth2-${INST}.rule=Host(`*.${DOMAIN}`) && PathPrefix(`/oauth2/`)"
+    - traefik.http.routers.oauth2-${INST}.priority=1000
+    - traefik.http.routers.oauth2-${INST}.entrypoints=${TRAEFIK_ENTRYPOINT:-https}
+    - traefik.http.routers.oauth2-${INST}.tls=true
+    - traefik.http.routers.oauth2-${INST}.tls.certresolver=${CERT_RESOLVER:-}
+    # /oauth2/ serves login pages, so it must be reachable from the internet.
+    - traefik.http.routers.oauth2-${INST}.middlewares=${MIDDLEWARE_SECURED:-public-secured@file}
+    - traefik.http.routers.oauth2-${INST}.service=oauth2-${INST}
+    - traefik.http.services.oauth2-${INST}.loadbalancer.server.scheme=${PROTOCOL:-http}
+    - traefik.http.services.oauth2-${INST}.loadbalancer.server.port=${PORT:-4180}
+    # Apps in this instance opt in with
+    # MIDDLEWARE_SECURED=oauth2-errors-${INST}@swarm,oauth2-auth-${INST}@swarm,...
+    # errors comes first: it turns the forwardAuth 401 into a 302 to /oauth2/sign_in
+    # (without statusRewrites browsers show a bare "Found.").
+    - "traefik.http.middlewares.oauth2-auth-${INST}.forwardauth.address=http://oauth2-proxy-${INST}:${PORT:-4180}/oauth2/auth"
+    - traefik.http.middlewares.oauth2-auth-${INST}.forwardauth.trustforwardheader=false
+    - traefik.http.middlewares.oauth2-auth-${INST}.forwardauth.maxResponseBodySize=8192
+    - traefik.http.middlewares.oauth2-auth-${INST}.forwardauth.authResponseHeaders=X-Auth-Request-User,X-Auth-Request-Email,X-Auth-Request-Groups,X-Auth-Request-Preferred-Username
+    - traefik.http.middlewares.oauth2-errors-${INST}.errors.status=401-403
+    - "traefik.http.middlewares.oauth2-errors-${INST}.errors.service=oauth2-${INST}@${TRAEFIK_PROVIDER:-swarm}"
+    - "traefik.http.middlewares.oauth2-errors-${INST}.errors.query=/oauth2/sign_in?rd={url}"
+    - traefik.http.middlewares.oauth2-errors-${INST}.errors.statusRewrites.401=302
 
 x-basic-deploy: &basic-deploy
   mode: replicated
@@ -88,30 +87,49 @@ services:
     <<:
       - *basic
       # - *basic-deploy-labels
+    networks:
+      proxy:
+        aliases:
+          - oauth2-proxy-${INST}
     deploy:
       <<:
         - *basic-deploy
         - *basic-deploy-labels
     user: "65532:65532"
     secrets:
-      - oauth2_proxy_client_secret
-      - oauth2_proxy_cookie_secret
+      - source: oauth2_proxy_client_id
+        target: oauth2_proxy_client_id_${INST}
+      - source: oauth2_proxy_client_secret
+        target: oauth2_proxy_client_secret_${INST}
+      - source: oauth2_proxy_cookie_secret
+        target: oauth2_proxy_cookie_secret_${INST}
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ "$$CLIENT_ID_IN_SECRET" = "true" ]; then
+          OAUTH2_PROXY_CLIENT_ID="$$(cat /run/secrets/oauth2_proxy_client_id_${INST})"
+          export OAUTH2_PROXY_CLIENT_ID
+        fi
+        exec /bin/oauth2-proxy "$$@"
+      - oauth2-proxy
     environment:
-      OAUTH2_PROXY_CLIENT_ID: ${OAUTH2_PROXY_CLIENT_ID?set the Pocket ID client id}
-      OAUTH2_PROXY_OIDC_ISSUER_URL: ${OAUTH2_PROXY_OIDC_ISSUER_URL?set the public Pocket ID URL}
-      OAUTH2_PROXY_CLIENT_SECRET_FILE: /run/secrets/oauth2_proxy_client_secret
-      OAUTH2_PROXY_COOKIE_SECRET_FILE: /run/secrets/oauth2_proxy_cookie_secret
+      OAUTH2_PROXY_CLIENT_ID: ${OAUTH2_PROXY_CLIENT_ID:-}
+      CLIENT_ID_IN_SECRET: ${CLIENT_ID_IN_SECRET:-true}
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${OAUTH2_PROXY_OIDC_ISSUER_URL?set the OIDC issuer URL}
+      OAUTH2_PROXY_CLIENT_SECRET_FILE: /run/secrets/oauth2_proxy_client_secret_${INST}
+      OAUTH2_PROXY_COOKIE_SECRET_FILE: /run/secrets/oauth2_proxy_cookie_secret_${INST}
       OAUTH2_PROXY_PROVIDER: oidc
       OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:${PORT:-4180}
       OAUTH2_PROXY_REVERSE_PROXY: "true"
       OAUTH2_PROXY_CODE_CHALLENGE_METHOD: ${OAUTH2_PROXY_CODE_CHALLENGE_METHOD:-S256}
-      OAUTH2_PROXY_WHITELIST_DOMAINS: ${OAUTH2_PROXY_WHITELIST_DOMAINS:-}
+      OAUTH2_PROXY_WHITELIST_DOMAINS: ${OAUTH2_PROXY_WHITELIST_DOMAINS:-.${DOMAIN}}
       OAUTH2_PROXY_TRUSTED_PROXY_IPS: ${OAUTH2_PROXY_TRUSTED_PROXY_IPS:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,fe80::/10,::1/128}
       OAUTH2_PROXY_UPSTREAMS: static://202
       OAUTH2_PROXY_EMAIL_DOMAINS: "${OAUTH2_PROXY_EMAIL_DOMAINS:-*}"
       OAUTH2_PROXY_SCOPE: openid email profile groups
       OAUTH2_PROXY_COOKIE_SECURE: "true"
-      OAUTH2_PROXY_COOKIE_NAME: ${OAUTH2_PROXY_COOKIE_NAME:-__Host-oauth2-proxy}
+      OAUTH2_PROXY_COOKIE_NAME: ${OAUTH2_PROXY_COOKIE_NAME:-__Host-oauth2-${INST}}
       OAUTH2_PROXY_SET_XAUTHREQUEST: "true"
       OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: ${OAUTH2_PROXY_SKIP_PROVIDER_BUTTON:-true}
     healthcheck:
@@ -133,7 +151,9 @@ networks:
     external: true
 
 secrets:
+  oauth2_proxy_client_id:
+    file: ${CLIENT_ID_FILE:-config/secrets/${INST}_oauth2_proxy_client_id.txt}
   oauth2_proxy_client_secret:
-    file: config/secrets/oauth2_proxy_client_secret.txt
+    file: ${CLIENT_SECRET_FILE:-config/secrets/${INST}_oauth2_proxy_client_secret.txt}
   oauth2_proxy_cookie_secret:
-    file: config/secrets/oauth2_proxy_cookie_secret.bin
+    file: ${COOKIE_SECRET_FILE:-config/secrets/${INST}_oauth2_proxy_cookie_secret.bin}
