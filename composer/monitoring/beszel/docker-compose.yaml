@@ -62,7 +62,7 @@ services:
   ##############################################################################
   beszel:
     # https://github.com/henrygd/beszel/pkgs/container/beszel%2Fbeszel
-    image: ghcr.io/henrygd/beszel/beszel:${VERSION:-0.21.0}
+    image: ghcr.io/henrygd/beszel/beszel:${VERSION:-0.21.2}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -119,9 +119,9 @@ services:
   ##############################################################################
   beszel-agent:
     # https://github.com/henrygd/beszel/pkgs/container/beszel%2Fbeszel-agent
-    image: ghcr.io/henrygd/beszel/beszel-agent:${VERSION_AGENT:-0.21.0}
-    # image: ghcr.io/henrygd/beszel/beszel-agent-nvidia:${VERSION_AGENT:-0.21.0}
-    # image: ghcr.io/henrygd/beszel/beszel-agent-intel:${VERSION_AGENT:-0.21.0}
+    image: ghcr.io/henrygd/beszel/beszel-agent:${VERSION_AGENT:-0.21.2}
+    # image: ghcr.io/henrygd/beszel/beszel-agent-nvidia:${VERSION_AGENT:-0.21.2}
+    # image: ghcr.io/henrygd/beszel/beszel-agent-intel:${VERSION_AGENT:-0.21.2}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -145,7 +145,7 @@ services:
       # GPU_COLLECTOR: ${GPU_COLLECTOR:-} # GPU collector override
       # EXCLUDE_CONTAINERS: ${EXCLUDE_CONTAINERS:-} # docker container tuning
       # DOCKER_TIMEOUT: ${DOCKER_TIMEOUT:-2100ms} # docker container tuning
-      # DOCKER_IMAGE_CHECK: ${DOCKER_IMAGE_CHECK:-true} # container image update checks (0.21+; set false to disable registry requests)
+      DOCKER_IMAGE_CHECK: ${DOCKER_IMAGE_CHECK:-false} # disable per-container registry checks
       # SKIP_WIFI: ${SKIP_WIFI:-false} # Wi-Fi signal monitoring (0.21+)
       # SKIP_SYSTEMD_LOGS: ${SKIP_SYSTEMD_LOGS:-false} # systemd service logs (0.21+)
     extends:
