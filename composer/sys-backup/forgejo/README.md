@@ -33,9 +33,9 @@ RESOURCES_RESERVATIONS_MEMORY=32m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION=16.0.5
-VERSION_RUNNER=13.2.0
-VERSION_DIND=29.8.1
+VERSION=17.0.2
+VERSION_RUNNER=13.3.0
+VERSION_DIND=29.10.1
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
@@ -155,6 +155,9 @@ docker compose -f docker-compose.runner-dind.yaml up -d
 
 ## Guides & Insights
 
+- Before upgrading to Forgejo 17, take a full backup and audit webhook consumers:
+  the old `action_run` events are replaced by `workflow_run`. Forgejo 17 is
+  supported through 2027-01-28.
 - SSH ports: `PORT_SSH` = in-container sshd port (`FORGEJO__server__SSH_LISTEN_PORT`,
   `ports.target:`), `PORT_SSH_PUBLISH` = advertised + published port
   (`FORGEJO__server__SSH_PORT`, `ports.published:`). Keep clone URLs = publish port.
