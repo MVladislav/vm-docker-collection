@@ -46,12 +46,13 @@ MIDDLEWARE_SECURED=default-secured@file
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_PLANE=v3.3.0
-VERSION_POSTGRESQL=18.6-alpine
+VERSION_PLANE=v4.1.3
+VERSION_MONITOR=v3.3.3
+VERSION_POSTGRESQL=18.7-alpine
 VERSION_RABBITMQ=3.13.7-management-alpine
-VERSION_VALKEY=9.1.2-alpine
-VERSION_RUSTFS=1.0.0
-VERSION_IFRAMELY=v2.5.4
+VERSION_VALKEY=9.2.1-alpine
+VERSION_RUSTFS=1.0.7
+VERSION_IFRAMELY=v2.5.8
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
@@ -78,6 +79,13 @@ DOMAIN=plane.home.local
 ---
 
 ## FAQ
+
+### Upgrade to v4.1.3
+
+Back up PostgreSQL, the uploads volume, and the application keys before
+upgrading. Plane v4.0.0 does not support rollback after its database migration.
+The `VERSION_MONITOR` pin is separate because the monitor image has its own
+release numbering.
 
 ### Create additional `god-mode` admins
 
@@ -121,7 +129,7 @@ docker run --rm \
   -e PGDATA=/var/lib/postgresql/18/data \
   -e POSTGRES_USER=${POSTGRES_USER:-plane} \
   --env-file .env \
-  postgres:18.6-alpine
+  postgres:18.7-alpine
 
 cat ./upgrade_backup.sql | docker exec -i "$(docker ps -q -f name=pg_upgrade_temp)" bash -c 'PGPASSWORD=$POSTGRES_PASSWORD psql -U ${POSTGRES_USER:-plane}'
 ```
@@ -187,6 +195,10 @@ sudo chown -R 10001:10001 /var/lib/docker/volumes/plane_uploads/_data
 > was configured with SSE / a KMS plugin, decrypt on the MinIO side first; those
 > objects fail closed on the default build.
 
+For later RustFS upgrades, back up the `uploads` volume first. RustFS 1.0.5+
+requires every node to finish upgrading before pool changes; this stack runs one
+RustFS replica.
+
 ---
 
 ## References
@@ -196,6 +208,6 @@ sudo chown -R 10001:10001 /var/lib/docker/volumes/plane_uploads/_data
 - <https://developers.plane.so/self-hosting/govern/environment-variables>
 - <https://developers.plane.so/self-hosting/manage/health-checks>
 - <https://developers.plane.so/self-hosting/govern/reverse-proxy>
-- <https://prime.plane.so/releases/v3.3.0/swarm-compose.yml>
-- <https://prime.plane.so/releases/v3.3.0/variables.env>
+- <https://prime.plane.so/releases/v4.1.3/swarm-compose.yml>
+- <https://prime.plane.so/releases/v4.1.3/variables.env>
 - <https://github.com/makeplane/commercial-deployments>
