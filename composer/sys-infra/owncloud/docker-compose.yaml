@@ -67,7 +67,7 @@ services:
   ##############################################################################
   owncloud:
     # https://hub.docker.com/r/owncloud/server
-    image: owncloud/server:${VERSION_OWNCLOUD:-11.0.0}
+    image: owncloud/server:${VERSION_OWNCLOUD:-11.1.0}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -168,7 +168,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.1-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

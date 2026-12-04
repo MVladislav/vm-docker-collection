@@ -48,9 +48,9 @@ RESOURCES_RESERVATIONS_MEMORY_VALKEY=32m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_OWNCLOUD=11.0.0
+VERSION_OWNCLOUD=11.1.0
 VERSION_MARIADB=13.0.2
-VERSION_VALKEY=9.1.2-alpine
+VERSION_VALKEY=9.2.1-alpine
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
