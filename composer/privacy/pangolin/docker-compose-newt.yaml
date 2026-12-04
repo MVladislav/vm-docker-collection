@@ -52,7 +52,7 @@ services:
   ##############################################################################
   newt:
     # https://hub.docker.com/r/fosrl/newt/tags
-    image: fosrl/newt:${VERSION_NEWT:-1.20.1}
+    image: fosrl/newt:${VERSION_NEWT:-1.21.0}
     <<: *basic
     deploy:
       <<: *basic-deploy
