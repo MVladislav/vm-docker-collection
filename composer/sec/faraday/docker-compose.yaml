@@ -60,7 +60,7 @@ services:
   ##############################################################################
   faraday:
     # https://hub.docker.com/r/faradaysec/faraday
-    image: faradaysec/faraday:${VERSION_FARADAY:-5.24.2}
+    image: faradaysec/faraday:${VERSION_FARADAY:-5.26.0}
     <<: [*basic, *basic-deploy-labels]
     deploy:
       <<: [*basic-deploy, *basic-deploy-labels]
@@ -106,7 +106,7 @@ services:
   ##############################################################################
   postgresql:
     # https://hub.docker.com/_/postgres
-    image: postgres:${VERSION_POSTGRESQL:-18.6-alpine}
+    image: postgres:${VERSION_POSTGRESQL:-18.7-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -152,7 +152,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

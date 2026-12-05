@@ -147,7 +147,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -192,7 +192,7 @@ services:
   ##############################################################################
   fireflyiii_cron:
     # https://hub.docker.com/_/alpine
-    image: alpine:${VERSION_ALPINE:-3.24.2}
+    image: alpine:${VERSION_ALPINE:-3.24.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
