@@ -62,7 +62,7 @@ services:
   ##############################################################################
   invoiceshelf:
     # https://hub.docker.com/r/invoiceshelf/invoiceshelf/tags
-    image: invoiceshelf/invoiceshelf:${VERSION_INVOICE_SHELF:-2.4.6}
+    image: invoiceshelf/invoiceshelf:${VERSION_INVOICE_SHELF:-2.4.8}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -131,7 +131,7 @@ services:
   ##############################################################################
   postgresql:
     # https://hub.docker.com/_/postgres
-    image: postgres:${VERSION_POSTGRESQL:-18.6-alpine}
+    image: postgres:${VERSION_POSTGRESQL:-18.7-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -177,7 +177,7 @@ services:
   ##############################################################################
   gotenberg:
     # https://hub.docker.com/r/gotenberg/gotenberg
-    image: gotenberg/gotenberg:${VERSION_GOTENBERG:-9.9.3}
+    image: gotenberg/gotenberg:${VERSION_GOTENBERG:-9.11.1}
     <<: *basic
     deploy:
       <<: *basic-deploy

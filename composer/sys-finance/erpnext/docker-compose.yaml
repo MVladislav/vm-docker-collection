@@ -79,7 +79,7 @@ services:
   ##############################################################################
   frontend:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *basic-deploy-labels
@@ -108,7 +108,7 @@ services:
   ##############################################################################
   backend:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -123,7 +123,7 @@ services:
   ##############################################################################
   queue-long:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -136,7 +136,7 @@ services:
       - long,default,short
   queue-short:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -149,7 +149,7 @@ services:
       - short,default
   scheduler:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -160,7 +160,7 @@ services:
       - schedule
   websocket:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -175,7 +175,7 @@ services:
   ##############################################################################
   create-site:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -213,7 +213,7 @@ services:
   ##############################################################################
   configurator:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -246,7 +246,7 @@ services:
   ##############################################################################
   migrate:
     # https://hub.docker.com/r/frappe/erpnext
-    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.37.0}
+    image: frappe/erpnext:${VERSION_ERPNEXT:-v16.61.0}
     <<:
       - *basic
       - *volume-default
@@ -282,7 +282,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -329,7 +329,7 @@ services:
   ##############################################################################
   redis-queue:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -357,7 +357,7 @@ services:
 
   redis-cache:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

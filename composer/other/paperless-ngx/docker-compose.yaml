@@ -120,7 +120,7 @@ services:
   ##############################################################################
   gotenberg:
     # https://hub.docker.com/r/gotenberg/gotenberg
-    image: gotenberg/gotenberg:${VERSION_GOTENBERG:-9.9.3}
+    image: gotenberg/gotenberg:${VERSION_GOTENBERG:-9.11.1}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -141,7 +141,7 @@ services:
 
   tika:
     # https://hub.docker.com/r/apache/tika
-    image: apache/tika:${VERSION_TIKA:-3.3.1.0}
+    image: apache/tika:${VERSION_TIKA:-3.4.0.0}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -161,7 +161,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -206,7 +206,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

@@ -64,7 +64,7 @@ services:
   ##############################################################################
   splunk:
     # https://hub.docker.com/r/splunk/splunk/
-    image: splunk/splunk:${VERSION:-10.6.0}
+    image: splunk/splunk:${VERSION:-10.6.2}
     <<: *basic
     deploy:
       <<: [*basic-deploy, *basic-deploy-labels]

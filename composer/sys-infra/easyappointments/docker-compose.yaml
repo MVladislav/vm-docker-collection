@@ -61,7 +61,7 @@ services:
   ##############################################################################
   easyappointments:
     # https://hub.docker.com/r/alextselegidis/easyappointments
-    image: alextselegidis/easyappointments:${VERSION_APPT:-1.6.0}
+    image: alextselegidis/easyappointments:${VERSION_APPT:-1.6.1}
     <<:
       - *basic
       - *basic-deploy-labels
@@ -97,7 +97,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy

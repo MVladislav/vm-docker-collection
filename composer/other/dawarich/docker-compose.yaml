@@ -85,7 +85,7 @@ services:
   ##############################################################################
   dawarich_app:
     # https://hub.docker.com/r/freikin/dawarich
-    image: freikin/dawarich:${VERSION_DAWARICH:-1.15.3}
+    image: freikin/dawarich:${VERSION_DAWARICH:-1.24.0}
     <<: [*basic, *basic-deploy-labels, *logging]
     deploy:
       <<: [*basic-deploy, *basic-deploy-labels]
@@ -124,7 +124,7 @@ services:
   ##############################################################################
   dawarich_sidekiq:
     # https://hub.docker.com/r/freikin/dawarich
-    image: freikin/dawarich:${VERSION_DAWARICH:-1.15.3}
+    image: freikin/dawarich:${VERSION_DAWARICH:-1.24.0}
     <<: [*basic, *logging]
     deploy:
       <<: *basic-deploy
@@ -205,7 +205,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

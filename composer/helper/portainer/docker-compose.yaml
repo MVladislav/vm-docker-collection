@@ -61,7 +61,7 @@ services:
   ##############################################################################
   portainer:
     # https://hub.docker.com/r/portainer/portainer-ce
-    image: portainer/portainer-ce:${VERSION_PORTAINER:-2.45.1-alpine}
+    image: portainer/portainer-ce:${VERSION_PORTAINER:-2.45.4-alpine}
     <<: *basic
     deploy:
       <<: [*basic-deploy, *basic-deploy-labels]

@@ -88,7 +88,7 @@ services:
   ##############################################################################
   penpot-frontend:
     # https://hub.docker.com/r/penpotapp/frontend
-    image: penpotapp/frontend:${VERSION_PENPOT:-2.18.3}
+    image: penpotapp/frontend:${VERSION_PENPOT:-2.19.5}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -114,7 +114,7 @@ services:
 
   penpot-backend:
     # https://hub.docker.com/r/penpotapp/backend
-    image: penpotapp/backend:${VERSION_PENPOT:-2.18.3}
+    image: penpotapp/backend:${VERSION_PENPOT:-2.19.5}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -144,7 +144,7 @@ services:
 
   penpot-exporter:
     # https://hub.docker.com/r/penpotapp/exporter
-    image: penpotapp/exporter:${VERSION_PENPOT:-2.18.3}
+    image: penpotapp/exporter:${VERSION_PENPOT:-2.19.5}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -161,7 +161,7 @@ services:
   ##############################################################################
   postgresql:
     # https://hub.docker.com/_/postgres
-    image: postgres:${VERSION_POSTGRESQL:-18.6-alpine}
+    image: postgres:${VERSION_POSTGRESQL:-18.7-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -208,7 +208,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

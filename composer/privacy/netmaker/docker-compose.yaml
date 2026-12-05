@@ -155,7 +155,7 @@ services:
   ##############################################################################
   netmaker-ui:
     # https://hub.docker.com/r/gravitl/netmaker-ui
-    image: gravitl/netmaker-ui:${VERSION_NETMAKER_UI:-v1.7.0}
+    image: gravitl/netmaker-ui:${VERSION_NETMAKER_UI:-v1.8.0}
     <<:
       - *basic
       - *basic-deploy-labels
@@ -183,7 +183,7 @@ services:
   ##############################################################################
   coredns:
     # https://hub.docker.com/r/coredns/coredns
-    image: coredns/coredns:${VERSION_COREDNS:-1.14.7}
+    image: coredns/coredns:${VERSION_COREDNS:-1.15.0}
     <<: *basic
     volumes:
       - /etc/timezone:/etc/timezone:ro
@@ -197,7 +197,7 @@ services:
   ##############################################################################
   mq:
     # https://hub.docker.com/_/eclipse-mosquitto
-    image: eclipse-mosquitto:${VERSION_MQTT:-2.0.22-openssl}
+    image: eclipse-mosquitto:${VERSION_MQTT:-2.0.23-openssl}
     <<:
       - *basic
       - *basic-deploy-labels-mq
@@ -231,7 +231,7 @@ services:
   ##############################################################################
   postgresql:
     # https://hub.docker.com/_/postgres
-    image: postgres:${VERSION_POSTGRESQL:-18.6-alpine}
+    image: postgres:${VERSION_POSTGRESQL:-18.7-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
