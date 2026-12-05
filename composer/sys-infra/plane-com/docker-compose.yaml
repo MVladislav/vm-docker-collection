@@ -308,6 +308,7 @@ x-webhook-consumer-env: &webhook-consumer-env
 x-runner-env: &runner-env
   NODE_ENV: production
   PORT: 3000
+  RUNNER_HMAC_SECRET_KEY: ${RUNNER_HMAC_SECRET_KEY?Runner HMAC secret not set}
   EXECUTION_TIMEOUT_MS: ${EXECUTION_TIMEOUT_MS:-10000}
   INIT_TIMEOUT_MS: ${INIT_TIMEOUT_MS:-5000}
   ISOLATE_MEMORY_MB: ${ISOLATE_MEMORY_MB:-128}
@@ -499,6 +500,7 @@ services:
       FRONTEND_OTEL_ENABLED: ${FRONTEND_OTEL_ENABLED:-0}
       FRONTEND_OTLP_ENDPOINT: ${FRONTEND_OTLP_ENDPOINT:-}
       FRONTEND_OTLP_HEADERS: ${FRONTEND_OTLP_HEADERS:-}
+      RUNNER_HMAC_SECRET_KEY: ${RUNNER_HMAC_SECRET_KEY?Runner HMAC secret not set}
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro

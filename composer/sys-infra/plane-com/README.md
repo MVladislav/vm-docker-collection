@@ -17,6 +17,7 @@ echo "AWS_SECRET_ACCESS_KEY=$(pwgen -s 32 1)" >> .env
 echo "RABBITMQ_DEFAULT_PASS=$(pwgen -s 12 1)" >> .env
 echo "POSTGRES_PASSWORD=$(pwgen -s 12 1)" >> .env
 echo "LIVE_SERVER_SECRET_KEY=$(pwgen -s 32 1)" >> .env
+echo "RUNNER_HMAC_SECRET_KEY=$(pwgen -s 32 1)" >> .env
 
 echo "MACHINE_SIGNATURE=$(uuidgen)" >> .env
 echo "SILO_HMAC_SECRET_KEY=$(pwgen -s 32 1)" >> .env
