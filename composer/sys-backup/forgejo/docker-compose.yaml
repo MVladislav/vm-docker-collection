@@ -114,6 +114,18 @@ services:
       FORGEJO__server__SSH_PORT: ${PORT_SSH_PUBLISH:-2222}
       # FORGEJO__server__SSH_CHROOT: "/"
 
+      # SERVICE
+      FORGEJO__service__DISABLE_REGISTRATION: ${DISABLE_REGISTRATION:-true}
+      FORGEJO__service__ALLOW_ONLY_EXTERNAL_REGISTRATION: ${EXTERNAL_REGISTRATION_ONLY:-false}
+      FORGEJO__service__ENABLE_INTERNAL_SIGNIN: ${ENABLE_INTERNAL_SIGNIN:-true}
+      FORGEJO__service__ENABLE_BASIC_AUTHENTICATION: ${ENABLE_BASIC_AUTHENTICATION:-true}
+
+      # OAUTH2
+      FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION: ${OIDC_ENABLE_AUTO_REGISTRATION:-false}
+      FORGEJO__oauth2_client__USERNAME: ${OIDC_USERNAME:-preferred_username}
+      FORGEJO__oauth2_client__OPENID_CONNECT_SCOPES: ${OIDC_SCOPES:-email profile}
+      FORGEJO__oauth2_client__ACCOUNT_LINKING: ${OIDC_ACCOUNT_LINKING:-login}
+
       # SECURITY
       FORGEJO__security__GLOBAL_TWO_FACTOR_REQUIREMENT: all
       FORGEJO__security__PASSWORD_COMPLEXITY: "lower,upper,digit,spec" # pragma: allowlist secret

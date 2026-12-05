@@ -50,6 +50,18 @@ TIMEZONE=Europe/Berlin
 
 NFS_HOST=<NFS_HOST>
 NFS_PATH=<NFS_PATH>
+
+# APPLICATION authentication oidc example only
+# ______________________________________________________________________________
+DISABLE_REGISTRATION=false
+ALLOW_ONLY_EXTERNAL_REGISTRATION=true
+ENABLE_INTERNAL_SIGNIN=false
+ENABLE_BASIC_AUTHENTICATION=false
+
+OIDC_ENABLE_AUTO_REGISTRATION=true
+OIDC_USERNAME=preferred_username
+OIDC_SCOPES=email profile groups
+OIDC_ACCOUNT_LINKING=login
 ```
 
 #### example short .env (swarm)
