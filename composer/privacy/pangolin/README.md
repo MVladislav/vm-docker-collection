@@ -88,18 +88,18 @@ RESOURCES_LIMITS_MEMORY_GEOIPUPDATE=64m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_PANGOLIN=1.27.2
+VERSION_PANGOLIN=1.28.3
 VERSION_GERBIL=1.6.0
-VERSION_TRAEFIK=v3.8.0
+VERSION_TRAEFIK=v3.8.1
 VERSION_BADGER=v1.8.0
-VERSION_CROWDSEC_PLUGIN=v1.8.2
-VERSION_CROWDSEC=v1.8.2-debian
+VERSION_CROWDSEC_PLUGIN=v1.8.4
+VERSION_CROWDSEC=v1.8.3-debian
 VERSION_MAXMIND=v8.0.0
 
-VERSION_NEWT=1.21.0
-VERSION_CLI=0.23.0
-VERSION_OLM=1.10.2
-VERSION_ALPINE=3.24.4
+VERSION_NEWT=1.22.1
+VERSION_CLI=0.24.1
+VERSION_OLM=1.11.1
+VERSION_ALPINE=3.25.0
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
@@ -468,11 +468,11 @@ sudo loginctl enable-linger $USER
 > [`Free for individuals and small businesses`](https://docs.pangolin.net/self-host/enterprise-edition#licensing-overview)
 
 Same repository, only the tag differs - no compose edit. Set the pinned version in
-`.env` to the `ee-` prefixed tag of the version above (for `1.27.0` that is
-`ee-1.27.0`).
+`.env` to the `ee-` prefixed tag of the version above (for `1.28.3` that is
+`ee-1.28.3`).
 
 Other prefixes: `postgresql-<version>`, `ee-postgresql-<version>`. The trailing `-`
-matters: `ee-1.27.0` is published, `ee1.27.0` is not.
+matters: `ee-1.28.3` is published, `ee1.28.3` is not.
 
 After start: `/admin/license` → paste the key from <https://app.pangolin.net/>.
 
