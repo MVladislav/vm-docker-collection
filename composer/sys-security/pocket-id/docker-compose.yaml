@@ -66,7 +66,7 @@ services:
   ##############################################################################
   pocket-id:
     # https://github.com/pocket-id/pocket-id/pkgs/container/pocket-id
-    image: ghcr.io/pocket-id/pocket-id:${VERSION_POCKET_ID:-v2.19.3}
+    image: ghcr.io/pocket-id/pocket-id:${VERSION_POCKET_ID:-v2.19.3-distroless}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -74,10 +74,8 @@ services:
       <<:
         - *basic-deploy
         - *basic-deploy-labels
-    cap_add:
-      - CHOWN
-      - SETUID
-      - SETGID
+    user: "1000:1000"
+    read_only: true
     secrets:
       - pocket_id_encryption_key_file
       # - maxmind_license_key_file
@@ -87,7 +85,12 @@ services:
       ENCRYPTION_KEY_FILE: /run/secrets/pocket_id_encryption_key_file
       ANALYTICS_DISABLED: ${ANALYTICS_DISABLED:-true}
       VERSION_CHECK_DISABLED: ${VERSION_CHECK_DISABLED:-true}
-      TRUST_PROXY: ${TRUST_PROXY:-127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,fe80::/10,::1/128}
+      TRUST_PROXY: ${TRUST_PROXY:-10.0.0.0/8}
+      AUDIT_LOG_RETENTION_DAYS: ${AUDIT_LOG_RETENTION_DAYS:-90}
+      LOG_JSON: ${LOG_JSON:-false}
+      OUTBOUND_ALLOWED_HOSTS_SCIM: ${OUTBOUND_ALLOWED_HOSTS_SCIM:-none}
+      OUTBOUND_ALLOWED_HOSTS_BACKCHANNEL_LOGOUT: ${OUTBOUND_ALLOWED_HOSTS_BACKCHANNEL_LOGOUT:-none}
+      OUTBOUND_ALLOWED_HOSTS_FEDERATED_JWKS: ${OUTBOUND_ALLOWED_HOSTS_FEDERATED_JWKS:-none}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       # upstream defaults to cdn.jsdelivr.net for OIDC client logos; "disabled" keeps the lookup local
       ICON_LIBRARY_URL: ${ICON_LIBRARY_URL:-disabled}

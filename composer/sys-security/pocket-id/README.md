@@ -37,7 +37,7 @@ RESOURCES_RESERVATIONS_MEMORY=32m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_POCKET_ID=v2.19.3
+VERSION_POCKET_ID=v2.19.3-distroless
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
@@ -47,12 +47,13 @@ TZ=Europe/Berlin
 ANALYTICS_DISABLED=true # 24h heartbeat to analytics.pocket-id.org
 VERSION_CHECK_DISABLED=true # api.github.com "latest release" lookup
 
-# comma separated IPs or CIDRs allowed to set X-Forwarded-For.
-# `true` = trust everybody, unset = trust nobody (the traefik container address
-# is then recorded as the client in the audit log).
+# Set to the actual Traefik proxy network CIDR; don't trust every private range.
+# `true` trusts everybody; `false` trusts nobody (audit log/rate limits see Traefik).
 TRUST_PROXY=127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,fe80::/10,::1/128
 
 LOG_LEVEL=info # debug | info | warn | error
+LOG_JSON=false # true for structured logs
+AUDIT_LOG_RETENTION_DAYS=90
 
 # upstream defaults to the selfh.st icon collection on cdn.jsdelivr.net;
 # `disabled` keeps OIDC client-logo lookups local
@@ -60,6 +61,15 @@ ICON_LIBRARY_URL=disabled
 # upstream defaults to true, allowing plain http:// OIDC redirect URIs;
 # false rejects them behind traefik (loopback callbacks still work)
 ALLOW_INSECURE_CALLBACK_URLS=false
+
+# These are restricted to public destinations unless an internal integration
+# requires otherwise; use the narrowest host/IP/CIDR that works.
+OUTBOUND_ALLOWED_HOSTS_SCIM=none
+OUTBOUND_ALLOWED_HOSTS_BACKCHANNEL_LOGOUT=none
+OUTBOUND_ALLOWED_HOSTS_FEDERATED_JWKS=none
+
+# Optional: internal endpoint for applications that cannot reach APP_URL.
+# INTERNAL_APP_URL=http://pocket-id:1411
 ```
 
 #### example short `.env` (swarm)
@@ -97,6 +107,7 @@ docker exec "$(docker ps -q -f name=pocket-id\\.)" /app/pocket-id encryption-key
 
 - <https://pocket-id.org/>
 - <https://pocket-id.org/docs/installation>
+- <https://pocket-id.org/docs/advanced/hardening>
 - <https://pocket-id.org/docs/configuration/environment-variables>
 - <https://github.com/pocket-id/pocket-id>
   - <https://github.com/pocket-id/pocket-id/blob/main/docker/Dockerfile>
