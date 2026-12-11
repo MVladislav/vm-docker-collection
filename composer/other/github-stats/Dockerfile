@@ -1,7 +1,7 @@
 # ===============================
 # Stage 1: Node build for github-readme-stats
 # ===============================
-FROM node:24.22.3-alpine AS stats-builder
+FROM node:24.23.0-alpine AS stats-builder
 
 # Workdir
 WORKDIR /app/stats
@@ -18,7 +18,7 @@ RUN npm pkg set dependencies.express="latest" && npm install
 # ===============================
 # Final image: PHP+Apache + Node runtime + Deno + apps
 # ===============================
-FROM php:8.5-apache@sha256:70d80539dcacae817d9a1320518b95c86bb9568835ef3a7a024d57a4898c90e4
+FROM php:8.6-apache@sha256:17e914da4f48db2a395f3a9e69206cd311b2d8dfdebc802477a31a69a246ecff
 
 # System deps + node/npm + supervisor + utilities
 RUN apt-get update && \

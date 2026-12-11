@@ -1,6 +1,6 @@
 # Base image for PHP with Apache
 # https://hub.docker.com/_/php/tags
-ARG VERSION_PHP=8.5-apache
+ARG VERSION_PHP=8.6-apache
 FROM php:${VERSION_PHP}
 
 # Build-time metadata
