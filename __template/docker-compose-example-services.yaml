@@ -127,7 +127,7 @@ services:
     # https://github.com/rustfs/rustfs/releases
     # Alpine (musl) is the default build; use `<version>-glibc` (e.g. 1.0.0-glibc)
     # when the host cannot run musl binaries.
-    image: rustfs/rustfs:${VERSION_RUSTFS:-1.0.1}
+    image: rustfs/rustfs:${VERSION_RUSTFS:-1.0.7}
     # <<: *basic
     deploy:
       # <<: *basic-deploy
@@ -269,7 +269,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     # <<: *basic
     deploy:
       # <<: *basic-deploy
@@ -342,7 +342,7 @@ services:
   ##############################################################################
   adminer:
     # https://hub.docker.com/_/adminer
-    image: adminer:${VERSION_ADMINER:-6.1.1-standalone}
+    image: adminer:${VERSION_ADMINER:-6.3.1-standalone}
     # <<: *basic
     deploy:
       # <<: *basic-deploy
@@ -405,7 +405,7 @@ services:
   ##############################################################################
   influxdb2:
     # https://hub.docker.com/_/influxdb
-    image: influxdb:${VERSION_INFLUXDB:-2.9.1-alpine}
+    image: influxdb:${VERSION_INFLUXDB:-2.10.3-alpine}
     # <<: *basic
     deploy:
       # <<: *basic-deploy
@@ -485,7 +485,7 @@ services:
   influxdb3-explorer:
     # https://hub.docker.com/r/influxdata/influxdb3-ui/tags
     # TOKEN: docker exec -it "TODO" influxdb3 create token --admin
-    image: influxdata/influxdb3-ui:${VERSION_INFLUXDB3_EXPLORER:-1.11.0}
+    image: influxdata/influxdb3-ui:${VERSION_INFLUXDB3_EXPLORER:-1.12.0}
     # <<: *basic
     deploy:
       # <<: *basic-deploy
@@ -518,7 +518,7 @@ services:
   # ```
   opensearch:
     # https://hub.docker.com/r/opensearchproject/opensearch
-    image: opensearchproject/opensearch:${VERSION_OPENSEARCH:-3.9.0}
+    image: opensearchproject/opensearch:${VERSION_OPENSEARCH:-3.10.1}
     # <<: *basic
     deploy:
       # <<: *basic-deploy
@@ -760,7 +760,7 @@ services:
     # `-management` adds the management plugin (UI/API 15672); the prometheus
     # plugin (15692) is enabled in the image either way. Drop `-management` when
     # nothing reads the management port.
-    image: rabbitmq:${VERSION_RABBITMQ:-4.3.6-management-alpine}
+    image: rabbitmq:${VERSION_RABBITMQ:-4.4.0-management-alpine}
     # <<: *basic
     deploy:
       # <<: *basic-deploy

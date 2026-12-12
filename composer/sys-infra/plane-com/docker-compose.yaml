@@ -424,7 +424,7 @@ services:
   ##############################################################################
   web:
     # https://hub.docker.com/r/makeplane/web-commercial
-    image: makeplane/web-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/web-commercial:${VERSION_PLANE:-v4.1.4}
     <<:
       - *basic
       # - *basic-deploy-labels-web
@@ -467,7 +467,7 @@ services:
 
   api:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<:
       - *basic
       # - *basic-deploy-labels-api
@@ -522,7 +522,7 @@ services:
 
   admin:
     # https://hub.docker.com/r/makeplane/admin-commercial
-    image: makeplane/admin-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/admin-commercial:${VERSION_PLANE:-v4.1.4}
     <<:
       - *basic
       # - *basic-deploy-labels-admin
@@ -565,7 +565,7 @@ services:
 
   space:
     # https://hub.docker.com/r/makeplane/space-commercial
-    image: makeplane/space-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/space-commercial:${VERSION_PLANE:-v4.1.4}
     <<:
       - *basic
       # - *basic-deploy-labels-space
@@ -604,7 +604,7 @@ services:
 
   live:
     # https://hub.docker.com/r/makeplane/live-commercial
-    image: makeplane/live-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/live-commercial:${VERSION_PLANE:-v4.1.4}
     <<:
       - *basic
       # - *basic-deploy-labels-live
@@ -647,7 +647,7 @@ services:
   # PDF/DOCX export worker, same image as `live`. Without it no export finishes.
   live-exporter:
     # https://hub.docker.com/r/makeplane/live-commercial
-    image: makeplane/live-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/live-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -671,7 +671,7 @@ services:
 
   worker:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -704,7 +704,7 @@ services:
 
   beat-worker:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -765,7 +765,7 @@ services:
 
   silo:
     # https://hub.docker.com/r/makeplane/silo-commercial
-    image: makeplane/silo-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/silo-commercial:${VERSION_PLANE:-v4.1.4}
     <<:
       - *basic
       # - *basic-deploy-labels-silo
@@ -810,7 +810,7 @@ services:
   # outbound webhook delivery, required since v3
   webhook-consumer:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -844,7 +844,7 @@ services:
 
   automation-consumer:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -877,7 +877,7 @@ services:
 
   outbox-poller:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -911,7 +911,7 @@ services:
   # automation sandbox, required since v3. Internal only, never route it.
   runner:
     # https://hub.docker.com/r/makeplane/node-runner-commercial
-    image: makeplane/node-runner-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/node-runner-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -949,7 +949,7 @@ services:
   ##############################################################################
   migrator:
     # https://hub.docker.com/r/makeplane/backend-commercial
-    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.3}
+    image: makeplane/backend-commercial:${VERSION_PLANE:-v4.1.4}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -1130,7 +1130,7 @@ services:
 
   iframely:
     # https://hub.docker.com/r/makeplane/iframely
-    image: makeplane/iframely:${VERSION_IFRAMELY:-v2.5.8}
+    image: makeplane/iframely:${VERSION_IFRAMELY:-v2.5.9}
     <<: *basic
     deploy:
       <<: *basic-deploy

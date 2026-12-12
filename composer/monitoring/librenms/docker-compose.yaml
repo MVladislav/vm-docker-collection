@@ -57,7 +57,7 @@ services:
   ##############################################################################
   ##############################################################################
   librenms:
-    image: librenms/librenms:${VERSION_LIBRENMS:-26.8.2}
+    image: librenms/librenms:${VERSION_LIBRENMS:-26.11.0}
     <<: *basic
     cap_add:
       - NET_ADMIN
@@ -132,7 +132,7 @@ services:
   ##############################################################################
   ##############################################################################
   dispatcher:
-    image: librenms/librenms:${VERSION_LIBRENMS:-26.8.2}
+    image: librenms/librenms:${VERSION_LIBRENMS:-26.11.0}
     <<: *basic
     cap_add:
       - NET_ADMIN
@@ -204,7 +204,7 @@ services:
   ##############################################################################
   librenms-mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     cap_add:
       - SETUID

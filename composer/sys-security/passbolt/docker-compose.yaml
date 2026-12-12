@@ -65,7 +65,7 @@ services:
   ##############################################################################
   passbolt:
     # https://hub.docker.com/r/passbolt/passbolt
-    image: passbolt/passbolt:${VERSION:-5.16.0-1-ce}
+    image: passbolt/passbolt:${VERSION:-5.18.0-1-ce}
     # rootless variant, needs PORT=8080 and no cap_add:
     # image: passbolt/passbolt:${VERSION:-5.16.0-1-ce-non-root}
     <<:
@@ -141,7 +141,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy
