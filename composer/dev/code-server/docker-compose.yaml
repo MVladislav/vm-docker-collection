@@ -76,7 +76,7 @@ services:
   ##############################################################################
   code-server:
     # https://hub.docker.com/r/codercom/code-server
-    image: codercom/code-server:${VERSION:-4.146.0-ubuntu}
+    image: codercom/code-server:${VERSION:-4.149.1-ubuntu}
     <<:
       - *basic
       # - *basic-deploy-labels
