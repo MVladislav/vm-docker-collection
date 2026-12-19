@@ -74,7 +74,7 @@ services:
   ##############################################################################
   nessus:
     # https://hub.docker.com/r/tenable/nessus
-    image: tenable/nessus:${VERSION:-10.12.4-ubuntu}
+    image: tenable/nessus:${VERSION:-10.12.7-ubuntu}
     <<: [*basic, *basic-deploy-labels]
     deploy:
       <<: [*basic-deploy, *basic-deploy-labels]
