@@ -66,7 +66,7 @@ services:
   ##############################################################################
   pocket-id:
     # https://github.com/pocket-id/pocket-id/pkgs/container/pocket-id
-    image: ghcr.io/pocket-id/pocket-id:${VERSION_POCKET_ID:-v2.19.3-distroless}
+    image: ghcr.io/pocket-id/pocket-id:${VERSION_POCKET_ID:-v3.2.0}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -74,7 +74,6 @@ services:
       <<:
         - *basic-deploy
         - *basic-deploy-labels
-    user: "1000:1000"
     read_only: true
     secrets:
       - pocket_id_encryption_key_file
@@ -105,6 +104,7 @@ services:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
       - data:/app/data
+      - cache:/app/cache
     networks:
       default: {}
       proxy: {}
@@ -130,6 +130,7 @@ networks:
 
 volumes:
   data: {}
+  cache: {}
 
 secrets:
   pocket_id_encryption_key_file:
