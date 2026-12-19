@@ -62,7 +62,7 @@ services:
   ##############################################################################
   glance:
     # https://hub.docker.com/r/glanceapp/glance/tags
-    image: glanceapp/glance:${VERSION_GLANCE:-v0.8.6}
+    image: glanceapp/glance:${VERSION_GLANCE:-v0.8.8}
     <<:
       - *basic
       # - *basic-deploy-labels

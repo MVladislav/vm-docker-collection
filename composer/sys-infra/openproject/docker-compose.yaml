@@ -158,7 +158,7 @@ services:
   ##############################################################################
   cache:
     # https://hub.docker.com/_/memcached
-    image: memcached:${VERSION_MEMCACHED:-1.6.45-alpine}
+    image: memcached:${VERSION_MEMCACHED:-1.6.46-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy

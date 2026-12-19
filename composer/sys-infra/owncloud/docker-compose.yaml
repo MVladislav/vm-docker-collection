@@ -121,7 +121,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -168,7 +168,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.2.1-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.2-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
