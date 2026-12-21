@@ -64,7 +64,7 @@ services:
   ##############################################################################
   evcc:
     # https://hub.docker.com/r/evcc/evcc
-    image: evcc/evcc:${VERSION:-0.316.2}
+    image: evcc/evcc:${VERSION:-0.321.1}
     <<:
       - *basic
       # - *basic-deploy-labels
