@@ -144,7 +144,7 @@ services:
   ##############################################################################
   gerbil:
     # https://hub.docker.com/r/fosrl/gerbil/tags
-    image: fosrl/gerbil:${VERSION_GERBIL:-1.6.0}
+    image: fosrl/gerbil:${VERSION_GERBIL:-1.6.1}
     depends_on:
       pangolin:
         condition: service_healthy
@@ -227,7 +227,7 @@ services:
   ##############################################################################
   traefik:
     # https://hub.docker.com/_/traefik
-    image: traefik:${VERSION_TRAEFIK:-v3.8.1}
+    image: traefik:${VERSION_TRAEFIK:-v3.8.2}
     depends_on:
       pangolin:
         condition: service_healthy
@@ -489,7 +489,7 @@ services:
   ##############################################################################
   ##############################################################################
   logrotate:
-    image: alpine:${VERSION_ALPINE:-3.25.0}
+    image: alpine:${VERSION_ALPINE:-3.25.1}
     <<: *basic
     deploy:
       <<: *basic-deploy
