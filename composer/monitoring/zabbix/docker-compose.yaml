@@ -64,7 +64,7 @@ services:
   ##############################################################################
   zabbix-web:
     # https://hub.docker.com/r/zabbix/zabbix-web-nginx-mysql
-    image: zabbix/zabbix-web-nginx-mysql:${VERSION_ZABBIX_WEB:-8.0.0-alpine}
+    image: zabbix/zabbix-web-nginx-mysql:${VERSION_ZABBIX_WEB:-8.0.1-alpine}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -91,7 +91,7 @@ services:
   ##############################################################################
   zabbix-server:
     # https://hub.docker.com/r/zabbix/zabbix-server-mysql
-    image: zabbix/zabbix-server-mysql:${VERSION_ZABBIX_SERVER:-8.0.0-alpine}
+    image: zabbix/zabbix-server-mysql:${VERSION_ZABBIX_SERVER:-8.0.1-alpine}
     <<:
       - *basic
     deploy:
@@ -120,7 +120,7 @@ services:
   ##############################################################################
   mariadb:
     # https://hub.docker.com/_/mariadb
-    image: mariadb:${VERSION_MARIADB:-13.0.2}
+    image: mariadb:${VERSION_MARIADB:-13.1.2}
     <<: *basic
     deploy:
       <<: *basic-deploy

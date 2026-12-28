@@ -147,7 +147,7 @@ services:
   ##############################################################################
   valkey:
     # https://hub.docker.com/r/valkey/valkey
-    image: valkey/valkey:${VERSION_VALKEY:-9.1.2-alpine}
+    image: valkey/valkey:${VERSION_VALKEY:-9.2.2-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -180,7 +180,7 @@ services:
   ##############################################################################
   mongodb:
     # https://hub.docker.com/_/mongo
-    image: mongo:${VERSION_MONGODB:-9.0.8}
+    image: mongo:${VERSION_MONGODB:-9.0.9}
     <<: *basic
     deploy:
       <<: *basic-deploy

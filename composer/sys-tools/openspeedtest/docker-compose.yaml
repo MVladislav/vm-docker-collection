@@ -66,7 +66,7 @@ services:
   ##############################################################################
   openspeedtest:
     # https://hub.docker.com/r/openspeedtest/latest
-    image: openspeedtest/latest:${VERSION:-v2.0.6}
+    image: openspeedtest/latest:${VERSION:-v2.0.9}
     <<:
       - *basic
       - *basic-deploy-labels
