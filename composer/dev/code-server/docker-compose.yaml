@@ -24,10 +24,8 @@ x-basic-deploy: &basic-deploy
   update_config:
     order: stop-first
   restart_policy:
-    condition: on-failure
+    condition: any
     delay: 5s
-    max_attempts: 3
-    window: 120s
   resources:
     limits:
       cpus: ${RESOURCES_LIMITS_CPUS:-4}
@@ -65,7 +63,7 @@ x-basic: &basic
     disable: true
   tmpfs:
     - /tmp:rw,relatime,size=512m,nodev,nosuid,noexec
-  restart: on-failure
+  restart: always
 
 ################################################################################
 ################################################################################
@@ -89,7 +87,6 @@ services:
       HASHED_PASSWORD: ${HASHED_PASSWORD:-}
       WORKSPACE: ${WORKSPACE:-/home/coder/projects}
       KEYBOARD_LAYOUT: ${KEYBOARD_LAYOUT:-de}
-      CODE_SERVER_IDLE_TIMEOUT_SECONDS: ${IDLE_TIMEOUT_SECONDS:-}
       FORCE_CONFIG_UPDATE: ${FORCE_CONFIG_UPDATE:-false}
     configs:
       - source: settings_config

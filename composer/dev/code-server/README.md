@@ -60,8 +60,6 @@ VERSION=4.146.0-ubuntu
 # ______________________________________________________________________________
 # folder the explorer opens on start
 WORKSPACE=/home/coder/projects
-# shut down after N idle seconds (>60); empty/omitted = never idle out
-IDLE_TIMEOUT_SECONDS=
 KEYBOARD_LAYOUT=de
 ```
 
