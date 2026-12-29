@@ -1,15 +1,38 @@
 ---
-server:
-  cacheDir: /home/filebrowser/data/cache
-  disableUpdateCheck: true
+http:
+  port: 8080
+  baseURL: "/"
+  trustProxyHeaders: true
 
+server:
+  disableUpdateCheck: true
+  database:
+    path: /home/filebrowser/data/database.sqlite
+  cacheDir: /home/filebrowser/data/cache
   sources:
     - path: <SOURCE_PATH>
       name: Files
       config:
         defaultEnabled: true
 
-http:
-  port: 8080
-  baseURL: /
-  trustProxyHeaders: true
+auth:
+  methods:
+    password:
+      enabled: true
+      minLength: 12
+      # Single admin account; create further users in the admin UI - they inherit
+      # each source's defaultPermissions above.
+      signup: false
+    # Every value below is expanded from .env (see README). OIDC stays disabled
+    # until FILEBROWSER_OIDC_ENABLED=true.
+    oidc:
+      enabled: ${FILEBROWSER_OIDC_ENABLED}
+      clientId: "${FILEBROWSER_OIDC_CLIENT_ID}"
+      clientSecret: "${FILEBROWSER_OIDC_CLIENT_SECRET}"
+      issuerUrl: "${FILEBROWSER_OIDC_ISSUER_URL}"
+      scopes: "${FILEBROWSER_OIDC_SCOPES}"
+      userIdentifier: "${FILEBROWSER_OIDC_USER_IDENTIFIER}"
+      # Empty disables group-based admin promotion.
+      adminGroup: "${FILEBROWSER_OIDC_ADMIN_GROUP}"
+      groupsClaim: "${FILEBROWSER_OIDC_GROUPS_CLAIM}"
+      createUser: ${FILEBROWSER_OIDC_CREATE_USER}

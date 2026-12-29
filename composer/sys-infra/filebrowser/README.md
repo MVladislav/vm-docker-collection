@@ -52,6 +52,22 @@ VERSION_FILEBROWSER=2.0.0-stable
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
 CERT_RESOLVER=certificates
+
+# Optional bootstrap password for the auto-created "admin"; re-applied on every
+# start while present. Remove this line after initial login for UI-managed auth.
+FILEBROWSER_ADMIN_PASSWORD=CHANGE_ME_LONG_RANDOM_STRING
+
+# Register this redirect URI in the provider:
+#   https://<filebrowser-domain>/api/auth/oidc/callback
+FILEBROWSER_OIDC_ENABLED=false
+FILEBROWSER_OIDC_CLIENT_ID=
+FILEBROWSER_OIDC_CLIENT_SECRET=
+FILEBROWSER_OIDC_ISSUER_URL=
+FILEBROWSER_OIDC_SCOPES=openid email profile groups
+FILEBROWSER_OIDC_USER_IDENTIFIER=preferred_username
+FILEBROWSER_OIDC_ADMIN_GROUP=admins
+FILEBROWSER_OIDC_GROUPS_CLAIM=groups
+FILEBROWSER_OIDC_CREATE_USER=true
 ```
 
 #### example short `.env` (swarm)

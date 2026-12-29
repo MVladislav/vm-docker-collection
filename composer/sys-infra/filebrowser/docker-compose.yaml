@@ -64,8 +64,7 @@ services:
   ##############################################################################
   filebrowser:
     # https://github.com/gtsteffaniak/filebrowser/pkgs/container/filebrowser
-    image: ghcr.io/gtsteffaniak/filebrowser:${VERSION_FILEBROWSER:-2.0.0-stable}
-    user: "915:915"
+    image: ghcr.io/gtsteffaniak/filebrowser:${VERSION_FILEBROWSER:-2.1.1-stable}
     <<:
       - *basic
       # - *basic-deploy-labels
@@ -73,10 +72,21 @@ services:
       <<:
         - *basic-deploy
         - *basic-deploy-labels
+    user: "915:915"
     environment:
       TZ: ${TZ:-Europe/Berlin}
       FILEBROWSER_CONFIG: /home/filebrowser/config.yaml
-      FILEBROWSER_ADMIN_PASSWORD: ${FILEBROWSER_ADMIN_PASSWORD?admin password is not set}
+      # Expanded into config/filebrowser/config.yaml at startup. OIDC is off
+      # unless explicitly enabled; see the README for the Pocket ID setup.
+      FILEBROWSER_OIDC_ENABLED: ${FILEBROWSER_OIDC_ENABLED:-false}
+      FILEBROWSER_OIDC_CLIENT_ID: ${FILEBROWSER_OIDC_CLIENT_ID:-}
+      FILEBROWSER_OIDC_CLIENT_SECRET: ${FILEBROWSER_OIDC_CLIENT_SECRET:-}
+      FILEBROWSER_OIDC_ISSUER_URL: ${FILEBROWSER_OIDC_ISSUER_URL:-}
+      FILEBROWSER_OIDC_SCOPES: ${FILEBROWSER_OIDC_SCOPES:-openid email profile groups}
+      FILEBROWSER_OIDC_USER_IDENTIFIER: ${FILEBROWSER_OIDC_USER_IDENTIFIER:-preferred_username}
+      FILEBROWSER_OIDC_ADMIN_GROUP: ${FILEBROWSER_OIDC_ADMIN_GROUP:-}
+      FILEBROWSER_OIDC_GROUPS_CLAIM: ${FILEBROWSER_OIDC_GROUPS_CLAIM:-groups}
+      FILEBROWSER_OIDC_CREATE_USER: ${FILEBROWSER_OIDC_CREATE_USER:-true}
     configs:
       - source: filebrowser_config
         target: /home/filebrowser/config.yaml
@@ -94,7 +104,7 @@ services:
           "CMD-SHELL",
           "curl -fsS http://127.0.0.1:${PORT_FILEBROWSER:-8080}/health || exit 1",
         ]
-      start_period: 120s
+      start_period: 30s
       interval: 30s
       timeout: 5s
       retries: 3
