@@ -99,6 +99,38 @@ NEXTCLOUD_NFS_PATH_MASTER=<NFS_PATH>
 docker exec --user www-data nextcloud-aio-nextcloud php occ config:system:set default_phone_region --value="DE"
 ```
 
+### configure OIDC local access (Pocket ID)
+
+```sh
+# workaround required when using an OIDC provider hosted on a private/local IP address.
+docker exec --user www-data nextcloud-aio-nextcloud \
+  php occ config:system:set allow_local_remote_servers \
+  --value=true --type=boolean
+
+# Hide the login form
+docker exec --user www-data nextcloud-aio-nextcloud \
+  php occ config:system:set hide_login_form \
+  --value=true --type=boolean
+
+# Remove the login form
+docker exec --user www-data nextcloud-aio-nextcloud \
+  php occ config:app:set user_oidc allow_multiple_user_backends \
+  --value=0
+```
+
+verify the configuration:
+
+```sh
+docker exec --user www-data nextcloud-aio-nextcloud \
+  php occ config:system:get allow_local_remote_servers
+
+docker exec --user www-data nextcloud-aio-nextcloud \
+  php occ config:system:get hide_login_form
+
+docker exec --user www-data nextcloud-aio-nextcloud \
+  php occ config:app:get user_oidc allow_multiple_user_backends
+```
+
 ## Helpers
 
 ### Bruteforce protection - unblock ip
