@@ -22,9 +22,6 @@ x-basic-deploy: &basic-deploy
       # - "node.id==${NODE_ID}"
       - "node.role==${NODE_ROLE:-manager}"
       - node.platform.os == linux
-  update_config:
-    # NOTE: use 'start-first' only if 'max_replicas_per_node > 1'
-    order: stop-first # start-first | stop-first
   restart_policy:
     condition: any # any | on-failure | none
     delay: 5s
@@ -35,6 +32,14 @@ x-basic-deploy: &basic-deploy
     reservations:
       cpus: ${RESOURCES_RESERVATIONS_CPUS:-0.001}
       memory: ${RESOURCES_RESERVATIONS_MEMORY:-32m}
+
+x-basic-deploy-job: &basic-deploy-job
+  <<: *basic-deploy
+  mode: replicated-job
+  # A non-zero exit retries; a successful task stays completed.
+  restart_policy:
+    condition: on-failure
+    delay: 5s
 
 x-basic: &basic
   env_file: ${ENV_FILE:-.env}
@@ -253,25 +258,8 @@ networks:
       encrypted: "true"
   proxy:
     external: true
-#
-# volumes:
-#   data:
-#     name: data${SERVICE_NAME_POST:-}
-#   ## sudo apt install nfs-common
-#   # data-nfs:
-#   #   # name: data-nfs${SERVICE_NAME_POST:-}
-#   #   driver: local
-#   #   driver_opts:
-#   #     type: nfs
-#   #     o: nfsvers=4.2,addr=${NFS_HOST?nfs host is not defined},rsize=2097152,wsize=2097152,tcp,nconnect=${NFS_NCON:-8}
-#   #     device: ":${NFS_PATH?nfs path is not defined}${SERVICE_NAME_POST:-}"
-#   # data-smb:
-#   #   # name: data-smb${SERVICE_NAME_POST:-}
-#   #   driver: local
-#   #   driver_opts:
-#   #     type: cifs
-#   #     device: "//${NAS_HOST}${NAS_PATH:-/}"
-#   #     o: "username=${NAS_USERNAME},password=${NAS_PASSWORD},vers=3.0,uid=${NAS_PUID:-1000},gid=${NAS_PGID:-1000}"
+volumes:
+  data: {}
 #
 # configs:
 #   xx_config:

@@ -1,0 +1,10 @@
+---
+# Install on every eligible Docker node: `sudo apt install nfs-common`.
+volumes:
+  data:
+    name: ${DATA_VOLUME_NAME?DATA_VOLUME_NAME is not set}
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "nfsvers=4.2,addr=${NFS_HOST?nfs host is not set},rsize=2097152,wsize=2097152,tcp,nconnect=${NFS_NCON:-8}"
+      device: ":${NFS_PATH?nfs path is not set}${SERVICE_NAME_POST:-}"

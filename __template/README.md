@@ -31,6 +31,9 @@ DOMAIN=<HOST>.home.local # not set in docker-compose, needs to be copied to .env
 PROTOCOL=https
 PORT=443
 # default-secured@file | public-secured@file | authentik@file
+# Pocket ID (Traefik OIDC plugin): public-secured@file,pocket-id-oidc@file
+# OAuth2 Proxy: oauth2-errors-<INST>@swarm,oauth2-auth-<INST>@swarm,public-secured@file
+# use @docker instead of @swarm with plain Compose
 # opt in to crowdsec bans: bouncer-crowdsec@file,default-secured@file
 MIDDLEWARE_SECURED=default-secured@file
 
@@ -98,6 +101,53 @@ LB_SWARM=false
 
 DOMAIN=<HOST>.home.local
 ```
+
+### Optional external storage
+
+The base Compose files use a named `data` volume. For NFS or SMB, deploy with
+one matching overlay instead of editing the base file:
+
+```sh
+# Swarm, NFS:
+docker-swarm-compose -f docker-compose.yaml -f docker-compose.nfs.yaml <STACK>
+# Swarm, SMB:
+docker-swarm-compose -f docker-compose.yaml -f docker-compose.smb.yaml <STACK>
+# Plain Compose, NFS:
+docker compose -f docker-compose.yaml -f docker-compose.nfs.yaml up -d
+```
+
+Set a unique `DATA_VOLUME_NAME` and the selected backend variables: `NFS_HOST`,
+`NFS_PATH` (`NFS_NCON` optional), or `NAS_HOST`, `NAS_PATH`, and
+`SMB_CREDENTIALS_FILE` (mode `0600`, absolute path on every eligible Docker
+node; replace `.nfs.yaml` with `.smb.yaml` for SMB in plain Compose). The
+overlays note the required `nfs-common`/`cifs-utils` packages. For an existing
+stack, copy its data to the external share before deploying; the overlay creates
+a separate volume. Use only one storage overlay.
+
+### One-shot Swarm jobs
+
+`replicated` keeps the requested number of tasks available. `replicated-job`
+uses `replicas` as the total number of successful completions, then stops. Exit
+code `0` completes a task; `on-failure` retries non-zero exits. With no
+`max_attempts`, retries are unlimited. `x-basic-deploy-job` reuses common
+placement/resources and sets the job mode and retry policy:
+
+```yaml
+db-setup:
+  <<: *basic
+  restart: on-failure # plain Compose; deploy.restart_policy is Swarm-only
+  deploy:
+    <<: *basic-deploy-job
+```
+
+`update_config` is omitted: Swarm already defaults to `stop-first`, and job modes
+reject update/rollback settings ([Docker deploy spec](https://docs.docker.com/reference/compose-file/deploy/)).
+The job command should be idempotent and wait/retry for dependencies; Swarm
+doesn't honor `depends_on`. Swarm decides success from the process exit code, so
+the command must exit non-zero on failure and zero only when setup is complete.
+Updating a job service starts a new job iteration. Plain Compose ignores job mode
+and has no completed-job state; use `docker compose run --rm db-setup` for an
+explicit run and rerun it manually after failure.
 
 ---
 

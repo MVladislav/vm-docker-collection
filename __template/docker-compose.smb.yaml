@@ -1,0 +1,10 @@
+---
+# Install on every eligible Docker node: `sudo apt install cifs-utils`.
+volumes:
+  data:
+    name: ${DATA_VOLUME_NAME?DATA_VOLUME_NAME is not set}
+    driver: local
+    driver_opts:
+      type: cifs
+      device: "//${NAS_HOST?NAS_HOST is not set}${NAS_PATH:-/}"
+      o: "credentials=${SMB_CREDENTIALS_FILE?SMB_CREDENTIALS_FILE is not set},vers=3.0,uid=${NAS_PUID:-1000},gid=${NAS_PGID:-1000}"

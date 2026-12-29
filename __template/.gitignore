@@ -8,6 +8,8 @@
 !Dockerfile_*
 !docker-compose.yaml
 !docker-compose-quick.yaml
+!docker-compose.nfs.yaml
+!docker-compose.smb.yaml
 !docker-hwaccel.yaml
 !docker-compose-example-services.yaml
 
