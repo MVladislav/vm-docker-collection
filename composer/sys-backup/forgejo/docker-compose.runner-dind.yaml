@@ -2,7 +2,6 @@
 name: forgejo-runner-dind
 
 x-basic: &basic
-  env_file: ${ENV_FILE:-.env}
   cap_drop: ["ALL"]
   security_opt:
     - no-new-privileges:true
@@ -15,7 +14,8 @@ x-basic: &basic
       hard: 655360
     fsize: -1
     as: -1
-  mem_limit: ${RESOURCES_LIMITS_MEMORY:-1g}
+  mem_limit: ${RESOURCES_LIMITS_MEMORY_RUNNER:-1g}
+  cpus: ${RESOURCES_LIMITS_CPUS_RUNNER:-1}
   networks:
     default: {}
   healthcheck:
@@ -25,18 +25,47 @@ x-basic: &basic
   restart: always
 
 services:
-  # Nested, isolated docker daemon. Needs `privileged` (unsupported in swarm).
+  runner-data-init:
+    image: alpine:${VERSION_ALPINE_INIT:-3.24.1}
+    user: "0:0"
+    cap_drop: ["ALL"]
+    cap_add: ["CHOWN", "DAC_OVERRIDE", "FOWNER"]
+    security_opt:
+      - no-new-privileges:true
+    network_mode: "none"
+    volumes:
+      - runner-data:/data
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p /data/.cache
+        chown -R 0:0 /data
+    restart: "no"
+
   dind:
     image: docker:${VERSION_DIND:-29.10.1}-dind
     privileged: true
+    userns_mode: "host"
+    ulimits:
+      nofile:
+        soft: 655360
+        hard: 655360
+    mem_limit: ${RESOURCES_LIMITS_MEMORY_DIND:-12g}
+    cpus: ${RESOURCES_LIMITS_CPUS_DIND:-4}
+    shm_size: ${SHM_SIZE_DIND:-2g}
     environment:
-      # no TLS on the internal 2375 socket (runner only, private network)
+      TZ: ${TIMEZONE:-Europe/Berlin}
       DOCKER_TLS_CERTDIR: ""
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
       - dind-data:/var/lib/docker
-    # command: ["dockerd", "-H", "tcp://0.0.0.0:2375", "--tls=false"]
+    command:
+      - dockerd
+      - --host=unix:///var/run/docker.sock
+      - --host=tcp://0.0.0.0:2375
+      - --tls=false
     healthcheck:
       test: ["CMD", "docker", "info"]
       interval: 10s
@@ -51,12 +80,14 @@ services:
   runner:
     # https://code.forgejo.org/forgejo/-/packages/container/runner
     image: data.forgejo.org/forgejo/runner:${VERSION_RUNNER:-13.3.0}
-    user: "0:0"
     <<:
       - *basic
+    user: "0:0"
     depends_on:
       dind:
         condition: service_healthy
+      runner-data-init:
+        condition: service_completed_successfully
     environment:
       TZ: ${TIMEZONE:-Europe/Berlin}
       # DOCKER_HOST: tcp://dind:2375
@@ -64,15 +95,12 @@ services:
     configs:
       - source: runner_config
         target: /config.yml
-        mode: 0440
     volumes:
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
       - runner-data:/data
     command: ["forgejo-runner", "daemon", "--config", "/config.yml"]
 
-# bridge network for runner + dind; egress needed for the runner to reach
-# Forgejo's PUBLIC url (traefik on the host) and dind to pull job images.
 networks:
   default:
     driver: bridge

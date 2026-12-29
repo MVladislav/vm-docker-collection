@@ -1,0 +1,11 @@
+---
+# Install on every eligible Swarm node: `sudo apt install nfs-common`.
+volumes:
+  # sudo apt install nfs-common
+  data:
+    name: ${DATA_VOLUME_NAME:-forgejo_data_nfs}
+    driver: local
+    driver_opts:
+      type: nfs
+      o: "nfsvers=4.2,addr=${NFS_HOST?nfs host is not defined},rsize=2097152,wsize=2097152,tcp,nconnect=8"
+      device: ":${NFS_PATH?nfs path is not defined}${SERVICE_NAME_POST:-}"

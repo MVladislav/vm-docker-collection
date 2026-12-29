@@ -3,6 +3,7 @@
 !.gitempty
 
 !docker-compose.yaml
+!docker-compose.nfs.yaml
 !docker-compose.runner.yaml
 !docker-compose.runner-dind.yaml
 

@@ -43,7 +43,7 @@ container:
   options: --add-host=dind.docker.internal:host-gateway
   workdir_parent: /data/workspace
   valid_volumes: []
-  force_pull: true
+  force_pull: false # huge job images; pull manually when the tag changes
 
 host:
   workdir_parent: /data/workspace
@@ -54,5 +54,12 @@ server:
       url: <RUNNER_URL>
       uuid: <RUNNER_UUID>
       token: <RUNNER_TOKEN>
+      # label -> image map.
+      # ubuntu-latest = GitHub-Actions-like Ubuntu with common tools.
+      # ubuntu-full   = hosted-runner image copy, very large (see docs).
+      # Pin by digest for reproducibility, e.g.
+      #   ghcr.io/catthehacker/ubuntu@sha256:<digest>
+      # LTS alternative for ubuntu-latest: act-24.04
       labels:
-        - ubuntu-latest:docker://node:24-bookworm
+        - ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-latest
+        - ubuntu-full:docker://ghcr.io/catthehacker/ubuntu:full-latest

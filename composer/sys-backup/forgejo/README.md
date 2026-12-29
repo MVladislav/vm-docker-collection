@@ -79,6 +79,28 @@ LB_SWARM=false
 DOMAIN=forgejo.home.local
 ```
 
+## NFS storage (optional)
+
+Install `nfs-common` on the Swarm nodes, ensure the export is writable by
+`USER_UID:USER_GID`, then deploy with:
+
+```sh
+docker-swarm-compose -f docker-compose.yaml -f docker-compose.nfs.yaml forgejo
+```
+
+Plain Compose:
+
+```sh
+docker compose -f docker-compose.yaml -f docker-compose.nfs.yaml up -d
+```
+
+The overlay defaults to the unique volume name `forgejo_data_nfs`; set
+`DATA_VOLUME_NAME` at deploy time if needed. For an existing local-volume
+deployment, copy `/data` to the NFS export before switching; otherwise Forgejo
+starts with an empty database. Keep the old volume until the NFS-backed instance
+is verified. Add `-f docker-compose.runner.yaml` if deploying the automount
+runner too.
+
 ## runner (Forgejo Actions, optional)
 
 ### security: two modes
