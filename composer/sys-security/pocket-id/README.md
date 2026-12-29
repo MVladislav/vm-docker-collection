@@ -37,7 +37,7 @@ RESOURCES_RESERVATIONS_MEMORY=32m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_POCKET_ID=v3.2.0
+VERSION_POCKET_ID=v3.5.0
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
