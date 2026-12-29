@@ -4,6 +4,7 @@
 
 !docker-compose.yaml
 !docker-compose-agent.yaml
+!docker-compose-agent-proxmox.yaml
 !docker-compose-agent.override.yaml
 
 !README.md

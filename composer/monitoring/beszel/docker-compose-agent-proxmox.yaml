@@ -1,0 +1,86 @@
+---
+x-basic-deploy: &basic-deploy
+  mode: replicated
+  replicas: 1
+  placement:
+    max_replicas_per_node: 1
+    constraints:
+      - "node.role==${NODE_ROLE:-manager}"
+      - node.platform.os == linux
+  update_config:
+    order: stop-first
+  restart_policy:
+    condition: any
+  resources:
+    limits:
+      cpus: ${RESOURCES_LIMITS_CPUS:-0.5}
+      memory: ${RESOURCES_LIMITS_MEMORY:-512m}
+    reservations:
+      cpus: ${RESOURCES_RESERVATIONS_CPUS:-0.001}
+      memory: ${RESOURCES_RESERVATIONS_MEMORY:-32m}
+
+x-basic: &basic
+  env_file: ${ENV_FILE:-.env.proxmox}
+  cap_drop: ["ALL"]
+  security_opt:
+    - no-new-privileges:true
+  ulimits:
+    memlock:
+      soft: -1
+      hard: -1
+    nofile:
+      soft: 655360
+      hard: 655360
+    fsize: -1
+    as: -1
+  networks:
+    default: {}
+  healthcheck:
+    disable: true
+  restart: always
+
+################################################################################
+################################################################################
+################################################################################
+services:
+  ##############################################################################
+  ##############################################################################
+  ##############################################################################
+  beszel-agent:
+    # https://github.com/henrygd/beszel/pkgs/container/beszel%2Fbeszel-agent
+    image: ghcr.io/henrygd/beszel/beszel-agent:${VERSION_AGENT:-0.22.0-alpine}
+    <<: *basic
+    deploy:
+      <<: *basic-deploy
+    environment:
+      KEY: ${KEY?KEY for agent is not set}
+      TOKEN: ${TOKEN?TOKEN for agent is not set}
+      HUB_URL: ${HUB_URL?HUB_URL for agent is not set}
+
+      PROXMOX_TOKEN: ${PROXMOX_TOKEN?PROXMOX_TOKEN for agent is not set}
+      PROXMOX_URL: ${PROXMOX_URL?PROXMOX_URL for agent is not set}
+      # PROXMOX_NODE: ${PROXMOX_NODE:-} # auto-detected; set if URL can reach multiple nodes
+      PROXMOX_INSECURE_TLS: ${PROXMOX_INSECURE_TLS:-false}
+
+      ### optional monitoring coverage ###
+      # LOG_LEVEL: ${LOG_LEVEL:-info} # debug|info|warn|error
+      DOCKER_IMAGE_CHECK: ${DOCKER_IMAGE_CHECK:-false}
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "/agent", "health"]
+      start_period: 10s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+################################################################################
+################################################################################
+################################################################################
+networks:
+  default:
+    driver: ${NETWORK_MODE:-overlay}
+    attachable: true
+    driver_opts:
+      encrypted: "true"

@@ -48,9 +48,9 @@ services:
   ##############################################################################
   beszel-agent:
     # https://github.com/henrygd/beszel/pkgs/container/beszel%2Fbeszel-agent
-    image: ghcr.io/henrygd/beszel/beszel-agent:${VERSION_AGENT:-0.21.2}
-    # image: ghcr.io/henrygd/beszel/beszel-agent-nvidia:${VERSION_AGENT:-0.21.2}
-    # image: ghcr.io/henrygd/beszel/beszel-agent-intel:${VERSION_AGENT:-0.21.2}
+    image: ghcr.io/henrygd/beszel/beszel-agent:${VERSION_AGENT:-0.22.0-alpine}
+    # image: ghcr.io/henrygd/beszel/beszel-agent-nvidia:${VERSION_AGENT:-0.22.0-alpine}
+    # image: ghcr.io/henrygd/beszel/beszel-agent-intel:${VERSION_AGENT:-0.22.0-alpine}
     <<: *basic
     deploy:
       <<: *basic-deploy
@@ -73,6 +73,7 @@ services:
       # TOKEN: ${TOKEN?TOKEN for agent is not set}
 
       ### optional monitoring coverage ###
+      # LOG_LEVEL: ${LOG_LEVEL:-info} # debug|info|warn|error
       # EXTRA_FILESYSTEMS: ${EXTRA_FILESYSTEMS:-} # additional disks (see README)
       # SERVICE_PATTERNS: ${SERVICE_PATTERNS:-} # systemd service patterns
       # EXCLUDE_SMART: ${EXCLUDE_SMART:-} # S.M.A.R.T. tuning
@@ -80,10 +81,14 @@ services:
       # ZFS_INTERVAL: ${ZFS_INTERVAL:-1h} # ZFS pool refresh
       # MEM_CALC: ${MEM_CALC:-} # default memory calc
       # NICS: ${NICS:-} # network interface filter
+      # FAN_SENSORS: ${FAN_SENSORS:-} # fan whitelist/blacklist (-prefix) (0.21.2+)
       # GPU_COLLECTOR: ${GPU_COLLECTOR:-} # GPU collector override
+      # PACKAGE_UPDATES_INTERVAL: ${PACKAGE_UPDATES_INTERVAL:-1h} # 0 disables checks (0.21+)
+      # CONTAINER_NAME_LABEL: ${CONTAINER_NAME_LABEL:-} # name containers by label/template (0.21.1+)
       # EXCLUDE_CONTAINERS: ${EXCLUDE_CONTAINERS:-} # docker container tuning
       # DOCKER_TIMEOUT: ${DOCKER_TIMEOUT:-2100ms} # docker container tuning
       DOCKER_IMAGE_CHECK: ${DOCKER_IMAGE_CHECK:-false} # disable per-container registry checks
+      DOCKER_STOPPED_CONTAINERS: ${DOCKER_STOPPED_CONTAINERS:-true}
       # SKIP_WIFI: ${SKIP_WIFI:-false} # Wi-Fi signal monitoring (0.21+)
       # SKIP_SYSTEMD_LOGS: ${SKIP_SYSTEMD_LOGS:-false} # systemd service logs (0.21+)
     extends:

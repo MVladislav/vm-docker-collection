@@ -30,8 +30,8 @@ RESOURCES_RESERVATIONS_MEMORY=32m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION=0.21.2
-VERSION_AGENT=0.21.2
+VERSION=0.22.0
+VERSION_AGENT=0.22.0-alpine
 
 # APPLICATION general variable to adjust the apps
 # ______________________________________________________________________________
@@ -49,17 +49,14 @@ KEY=ssh-ed25519 AAAAC3Nza... user@host
 HWACCEL=none # none|gpu-amd|gpu-nvidia|gpu-intel
 
 # Optional hub settings (add/change as needed)
-# CHECK_UPDATES=true                # show update notifications in the hub UI
-# CONTAINER_DETAILS=true            # allow viewing container details/logs (default true)
-# CSP=default-src 'self'            # set a Content-Security-Policy header
+# CSP=default-src 'self'                    # set a Content-Security-Policy header
 # HEARTBEAT_URL=https://hc-ping.com/<uuid>  # dead-man's-switch ping
 # HEARTBEAT_INTERVAL=60
 # HEARTBEAT_METHOD=POST
-# TRUSTED_AUTH_HEADER=Cf-Access-Authenticated-User-Email  # forwarded auth SSO
-# TRUSTED_PROXY_IPS=127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,fe80::/10,::1/128 # allowlist for TRUSTED_AUTH_HEADER (v0.20+)
+# TRUSTED_AUTH_HEADER=Cf-Access-Authenticated-User-Email      # forwarded auth SSO
+# TRUSTED_PROXY_IPS=127.0.0.0/8,10.0.1.0/24,fe80::/10,::1/128 # proxy overlay subnet
 # OAUTH_DISABLE_POPUP=false
-# SYNC_SYSTEM_NAMES=true                 # sync display names with agent hostnames (0.21+)
-# DO NOT set DISABLE_SSH=true here - the same-system agent connects over the socket
+# OAUTH_DEFAULT_USER_ROLE=user # user|readonly for OAuth-created users (0.21.1+)
 
 # If you setup with SSO
 MFA_OTP=false
@@ -85,6 +82,48 @@ DOMAIN=beszel.home.local
 KEY=ssh-ed25519 AAAAC3Nza... user@host
 ```
 
+## Proxmox (PVE)
+
+Beszel 0.22+ monitors **Proxmox VE** guests (VMs/LXCs) via the agent (same
+system page as the node metrics).
+
+- **Hub runs on the PVE node (this stack):** add `PROXMOX_TOKEN` (and optionally
+  `PROXMOX_URL`/`PROXMOX_INSECURE_TLS`) to the existing `beszel-agent` in
+  `docker-compose.yaml` - no extra agent needed.
+- **Remote PVE node:** deploy `docker-compose-agent-proxmox.yaml` (WebSocket
+  agent: set `HUB_URL`, `TOKEN`, `KEY`, `PROXMOX_TOKEN`, `PROXMOX_URL` in
+  `.env.proxmox`).
+
+Create a read-only PVE API token (run on the PVE node; secret is printed once):
+
+```sh
+pveum user add beszel@pve --comment "Beszel monitoring"
+pveum acl modify / --users beszel@pve --roles PVEAuditor
+pveum user token add beszel@pve monitor --privsep 1
+pveum acl modify / --tokens 'beszel@pve!monitor' --roles PVEAuditor
+# token -> PROXMOX_TOKEN=beszel@pve!monitor=<SECRET>
+```
+
+PBS read-only audit token (run on the PBS node; secret is printed once):
+
+```sh
+proxmox-backup-manager user create beszel@pbs --comment "Read-only monitoring"
+proxmox-backup-manager user generate-token beszel@pbs monitor
+proxmox-backup-manager acl update / Audit --auth-id 'beszel@pbs'
+proxmox-backup-manager acl update / Audit --auth-id 'beszel@pbs!monitor'
+```
+
+### `.env.proxmox` (remote agent)
+
+```env
+HUB_URL=https://beszel.home.local
+KEY=ssh-ed25519 AAAAC3Nza... user@host
+TOKEN=<registration token>
+PROXMOX_TOKEN=<USER@REALM!TOKENID=SECRET>
+PROXMOX_URL=https://<pve-ip>:8006
+# PROXMOX_INSECURE_TLS=true # default false in this compose; set true for self-signed PVE cert
+```
+
 ## FAQ
 
 ### Reset SuperUser password
@@ -99,3 +138,5 @@ docker exec -it "$(docker ps -q -f name=^beszel_beszel\\.)" /beszel superuser up
 
 - <https://github.com/henrygd/beszel>
 - <https://github.com/henrygd/beszel/blob/main/supplemental/docker/same-system/docker-compose.yml>
+- <https://beszel.dev/guide/environment-variables>
+- <https://beszel.dev/guide/proxmox>
