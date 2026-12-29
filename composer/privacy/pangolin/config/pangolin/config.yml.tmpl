@@ -72,6 +72,19 @@ email:
 
 acme:
   acme_json_path: "/certificates/acme.json"
+  # External PEM certificates (paired key in same dir), scanned recursively.
+  # pem_cert_dir: /certificates/pem
+
+# 1.29 serves the integration API + MCP on the dashboard domain
+# (/api/v1/integration, /api/v1/oauth) by default, regardless of
+# flags.enable_integration_api (which only controls the standalone port).
+# Keep both off unless agents/API clients are wanted; OR remove the two
+# flags below (and set mcp.enabled: true) to expose them.
+mcp:
+  enabled: false
+  # generic_api_tools: true
+  # docs_tools: true
+  # docs_mcp_url: "https://docs.pangolin.net/mcp"
 
 flags:
   require_email_verification: true
@@ -80,6 +93,8 @@ flags:
   allow_raw_resources: true
   enable_acme_cert_sync: true
   enable_integration_api: false
+  disable_integration_api_on_dashboard: true
+  disable_integration_api_docs: true
   disable_local_sites: false
   # 1.28 defaults this on for self-hosted; allow internal targets only when needed.
   allow_local_site_internal_targets: false
@@ -87,5 +102,6 @@ flags:
   block_private_outbound_urls: false
   disable_basic_wireguard_sites: false
   disable_config_managed_domains: false
+  # disable_error_pages: false
   # disable_login_org_names: false
   # enable_api_create_user_sessions: false

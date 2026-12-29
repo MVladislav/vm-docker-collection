@@ -7,10 +7,6 @@
 ```sh
 echo "$(htpasswd -nB traefik)" > config/secrets/traefik_basicauth_secret.txt
 
-# REQUIRED, not optional: pangolin opens /app/geo/GeoLite2-*.mmdb at startup with
-# no existsSync guard, and docker-compose.yaml holds it until geoipupdate reports
-# healthy. Invalid or missing credentials -> "dependency failed to start:
-# container ...-geoipupdate-1 is unhealthy".
 echo '<GEO_IP_ACCOUNT_ID>' > config/secrets/geoipupdate_account_id.txt
 echo '<GEO_IP_LICENSE_KEY>' > config/secrets/geoipupdate_license_key.txt
 
@@ -88,7 +84,7 @@ RESOURCES_LIMITS_MEMORY_GEOIPUPDATE=64m
 
 # APPLICATION version for easy update
 # ______________________________________________________________________________
-VERSION_PANGOLIN=1.28.3
+VERSION_PANGOLIN=1.29.0
 VERSION_GERBIL=1.6.0
 VERSION_TRAEFIK=v3.8.1
 VERSION_BADGER=v1.8.0
@@ -116,6 +112,12 @@ TRAEFIK_API_DASHBOARD=false
 # CERTIFICATES_ACME_EAB_HMACENCODED=<EAB_HMACENCODED>
 ```
 
+#### example short .env
+
+```env
+CERTIFICATES_ACME_CASERVER=https://acme-v02.api.letsencrypt.org/directory
+```
+
 ### Remote Docker context (plain Compose)
 
 Plain Compose mounts file-backed configs and secrets from the **Docker daemon
@@ -138,17 +140,11 @@ Plain Compose bind-mounts these files with their host ownership and modes; with
 the secret files world-readable on the remote host, so use only on a trusted,
 single-user Docker host.
 
-#### example short .env
-
-```env
-CERTIFICATES_ACME_CASERVER=https://acme-v02.api.letsencrypt.org/directory
-```
-
 ### start & first login
 
 ```sh
 docker compose up -d
-docker compose ps                                   # pangolin, traefik, gerbil: running
+docker compose ps                                  # pangolin, traefik, gerbil: running
 docker compose logs pangolin | grep -A1 'Token:'   # one-time, first boot only
 ```
 
@@ -183,6 +179,22 @@ extend `networks` sections with your network names where `newt` should have acce
 
 ## Guides & Insights
 
+### create branding:
+
+Place `logo-dark.svg`, `logo-light.svg`, and `favicon.ico` in
+`config/pangolin/`. Deploy with the branding overlay:
+
+```sh
+chmod 644 config/pangolin/logo-dark.svg config/pangolin/logo-light.svg config/pangolin/favicon.ico
+docker-swarm-compose -f docker-compose.yaml -f docker-compose.branding.yaml pangolin
+```
+
+Plain Compose:
+
+```sh
+docker compose -f docker-compose.yaml -f docker-compose.branding.yaml up -d
+```
+
 ### Firewall
 
 | Name                  | version   | protocol | port  |
@@ -212,6 +224,40 @@ cs cscli decisions list        # active bans, [] means none
 cs cscli alerts list           # why someone was banned
 cs cscli metrics               # WAF processed / blocked
 cs cscli appsec-configs list   # loaded rule sets
+```
+
+```sh
+cs cscli alerts inspect <ID> -d -o json | jq '
+  def slim:
+    (map({(.key): .value}) | add // {})
+    | with_entries(
+        select(.key as $k | [
+          "log_type", "rule_name", "rule_ids", "message", "uri",
+          "target_host", "target_fqdn", "target_uri",
+          "http_path", "http_verb", "http_status",
+          "appsec_action", "source_ip"
+        ] | index($k))
+        | if (.key == "source_ip" or .key == "target_host" or .key == "target_fqdn")
+          then .value = "<redacted>" else . end
+      );
+
+  {
+    id,
+    time: .created_at,
+    scenario,
+    kind,
+    simulated,
+    remediation,
+    events_count,
+    source: ({
+      scope: .source.scope,
+      value: "<redacted>",
+      as_name: (if .source.as_name then "<redacted>" else null end)
+    } | with_entries(select(.value != null))),
+    decisions: [.decisions[]? | {type, duration, simulated}],
+    events: [.events[]? | {time: .timestamp, meta: ((.meta // []) | slim)}]
+  }
+'
 ```
 
 A new decision needs up to 60 s to take effect (the bouncer caches the ban list).
@@ -360,119 +406,16 @@ traefik:
 
 > Never on a single node - Traefik would then require the header on every connection.
 
-### Pangolin CLI
-
-> <https://docs.pangolin.net/manage/clients/configure-client>
-
-```sh
-curl -fsSL https://static.pangolin.net/get-cli.sh | bash -s -- --path "$HOME/.local/bin"
-
-pangolin login
-pangolin config set up.prefer_local_routes true   # personal recommendation
-pangolin up
-```
-
-#### systemd user unit
-
-```sh
-install -d -m 0750 "$HOME/.config/pangolin"
- tee "$HOME/.config/pangolin/cli.env" >/dev/null <<'EOF'
-CLIENT_ID=<TODO>
-CLIENT_SECRET=<TODO>
-PANGOLIN_ENDPOINT=<TODO>
-
-DNS=1.1.1.1
-UPSTREAM_DNS=1.1.1.1:53
-OVERRIDE_DNS=true
-TUNNEL_DNS=true
-EOF
-chmod 600 "$HOME/.config/pangolin/cli.env"
-```
-
-```sh
-tee "$HOME/.config/systemd/user/pangolin.service" >/dev/null <<EOF
-[Unit]
-Description=Pangolin CLI
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-EnvironmentFile="$HOME/.config/pangolin/cli.env"
-ExecStart="$HOME/.local/bin/pangolin" up --attach
-Restart=always
-RestartSec=5
-UMask=0077
-
-NoNewPrivileges=true
-PrivateTmp=true
-
-[Install]
-WantedBy=default.target
-
-EOF
-
-systemctl --user daemon-reload
-systemctl --user enable --now pangolin
-sudo loginctl enable-linger $USER
-```
-
-### Newt as binary
-
-```sh
-curl -fsSL https://static.pangolin.net/get-newt.sh | bash -s -- --path "$HOME/.local/bin"
-```
-
-#### systemd user unit
-
-```sh
-install -d -m 0750 "$HOME/.config/newt"
-tee "$HOME/.config/newt/newt.env" >/dev/null <<'EOF'
-NEWT_ID=<TODO>
-NEWT_SECRET=<TODO>
-PANGOLIN_ENDPOINT=<TODO>
-EOF
-chmod 600 "$HOME/.config/newt/newt.env"
-```
-
-```sh
-tee "$HOME/.config/systemd/user/newt.service" >/dev/null <<EOF
-[Unit]
-Description=Newt
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-EnvironmentFile="$HOME/.config/newt/newt.env"
-ExecStart="$HOME/.local/bin/newt" -log-level WARN
-Restart=always
-RestartSec=5
-UMask=0077
-
-NoNewPrivileges=true
-PrivateTmp=true
-
-[Install]
-WantedBy=default.target
-
-EOF
-
-systemctl --user daemon-reload
-systemctl --user enable --now newt
-sudo loginctl enable-linger $USER
-```
-
 ### Enterprise Edition
 
 > [`Free for individuals and small businesses`](https://docs.pangolin.net/self-host/enterprise-edition#licensing-overview)
 
 Same repository, only the tag differs - no compose edit. Set the pinned version in
-`.env` to the `ee-` prefixed tag of the version above (for `1.28.3` that is
-`ee-1.28.3`).
+`.env` to the `ee-` prefixed tag of the version above (for `1.29.0` that is
+`ee-1.29.0`).
 
 Other prefixes: `postgresql-<version>`, `ee-postgresql-<version>`. The trailing `-`
-matters: `ee-1.28.3` is published, `ee1.28.3` is not.
+matters: `ee-1.29.0` is published, `ee1.29.0` is not.
 
 After start: `/admin/license` → paste the key from <https://app.pangolin.net/>.
 

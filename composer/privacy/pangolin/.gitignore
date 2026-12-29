@@ -7,6 +7,7 @@
 !docker-compose-newt.override.yaml.tmpl
 !docker-compose-olm.yaml
 !docker-compose-cli.yaml
+!docker-compose.branding.yaml
 
 !README.md
 
@@ -37,6 +38,12 @@ config/crowdsec/*
 config/crowdsec/scenarios/*
 !config/crowdsec/scenarios/pangolin/
 !config/crowdsec/scenarios/pangolin/*.yaml
+
+!config/crowdsec/crs-plugins/
+config/crowdsec/crs-plugins/*
+!config/crowdsec/crs-plugins/pangolin/
+config/crowdsec/crs-plugins/pangolin/*
+!config/crowdsec/crs-plugins/pangolin/*.conf
 
 !config/logrotate/
 config/logrotate/*

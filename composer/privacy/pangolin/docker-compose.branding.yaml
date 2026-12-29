@@ -1,0 +1,27 @@
+---
+services:
+  pangolin:
+    configs:
+      - source: logo_dark
+        target: /app/public/branding/logo-dark.svg
+        mode: 0440
+        uid: "0"
+        gid: "0"
+      - source: logo_light
+        target: /app/public/branding/logo-light.svg
+        mode: 0440
+        uid: "0"
+        gid: "0"
+      - source: favicon
+        target: /app/public/favicon.ico
+        mode: 0440
+        uid: "0"
+        gid: "0"
+
+configs:
+  logo_dark:
+    file: ${FILE_PATH:-$PWD}/config/pangolin/logo-dark.svg
+  logo_light:
+    file: ${FILE_PATH:-$PWD}/config/pangolin/logo-light.svg
+  favicon:
+    file: ${FILE_PATH:-$PWD}/config/pangolin/favicon.ico

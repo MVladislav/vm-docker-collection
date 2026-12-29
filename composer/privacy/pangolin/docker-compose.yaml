@@ -48,7 +48,7 @@ services:
   ##############################################################################
   pangolin:
     # https://hub.docker.com/r/fosrl/pangolin/tags
-    image: fosrl/pangolin:${VERSION_PANGOLIN:-1.28.3}
+    image: fosrl/pangolin:${VERSION_PANGOLIN:-1.29.0}
     depends_on:
       geoipupdate:
         condition: service_healthy
@@ -73,21 +73,6 @@ services:
         mode: 0440
         uid: "0"
         gid: "0"
-      # - source: logo_dark
-      #   target: /app/public/branding/logo-dark.svg
-      #   mode: 0440
-      #   uid: "0"
-      #   gid: "0"
-      # - source: logo_light
-      #   target: /app/public/branding/logo-light.svg
-      #   mode: 0440
-      #   uid: "0"
-      #   gid: "0"
-      # - source: favicon
-      #   target: /app/public/favicon.ico
-      #   mode: 0440
-      #   uid: "0"
-      #   gid: "0"
     volumes:
       # - /etc/timezone:/etc/timezone:ro
       # - /etc/localtime:/etc/localtime:ro
@@ -449,6 +434,17 @@ services:
         mode: 0440
         uid: "0"
         gid: "0"
+      # CRS plugin: allow REST methods + binary image uploads without body-as-ARGS noise.
+      - source: crowdsec_crs_pangolin_config
+        target: /var/lib/crowdsec/data/crs-plugins/pangolin/pangolin-config.conf
+        mode: 0440
+        uid: "0"
+        gid: "0"
+      - source: crowdsec_crs_pangolin_before
+        target: /var/lib/crowdsec/data/crs-plugins/pangolin/pangolin-before.conf
+        mode: 0440
+        uid: "0"
+        gid: "0"
     environment:
       BOUNCER_KEY_traefik: ${BOUNCER_KEY_traefik?BOUNCER_KEY_traefik is not set}
       CUSTOM_HOSTNAME: crowdsec
@@ -655,15 +651,12 @@ configs:
     file: ${FILE_PATH:-$PWD}/config/crowdsec/scenarios/pangolin/http-crawl-non_statics.yaml
   crowdsec_scen_appsec_outofband:
     file: ${FILE_PATH:-$PWD}/config/crowdsec/scenarios/pangolin/crowdsec-appsec-outofband.yaml
+  crowdsec_crs_pangolin_config:
+    file: ${FILE_PATH:-$PWD}/config/crowdsec/crs-plugins/pangolin/pangolin-config.conf
+  crowdsec_crs_pangolin_before:
+    file: ${FILE_PATH:-$PWD}/config/crowdsec/crs-plugins/pangolin/pangolin-before.conf
   logrotate_script:
     file: ${FILE_PATH:-$PWD}/config/logrotate/rotate-accesslog.sh
-
-  # logo_dark:
-  #   file: ${FILE_PATH:-$PWD}/config/pangolin/logo-dark.svg
-  # logo_light:
-  #   file: ${FILE_PATH:-$PWD}/config/pangolin/logo-light.svg
-  # favicon:
-  #   file: ${FILE_PATH:-$PWD}/config/pangolin/favicon.ico
 
 secrets:
   server_secret:
