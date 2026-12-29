@@ -65,7 +65,7 @@ services:
   ##############################################################################
   drawio:
     # https://hub.docker.com/r/jgraph/drawio
-    image: jgraph/drawio:${VERSION:-32.6.10}
+    image: jgraph/drawio:${VERSION:-33.0.8}
     <<:
       - *basic
       - *basic-deploy-labels
